@@ -34,7 +34,14 @@ Eleven phases transform a scattered WordPress + Airtable + Google Sheets + Googl
   3. Migration 7 (`20260415120007_ai_layer.sql`) has been edited: IVFFlat index replaced with HNSW (`m=16, ef_construction=200`) or deferred to a post-population script
   4. Migration 10 (`20260415120010_rls_policies.sql`) child-table RLS policies use `= ANY(ARRAY(...))` instead of `IN (SELECT ...)`
   5. All `claude-haiku-3-5` references replaced with `claude-haiku-4-5` across PROJECT_PLAN.md and code comments
-**Plans**: TBD
+**Plans**: 7 plans
+  - [ ] 00-01-PLAN.md — GATE-02: tenant_id reservation (migrations 3+4) + ADR-0001
+  - [ ] 00-02-PLAN.md — GATE-03: HNSW vector index (migration 7) + ADR-0002
+  - [ ] 00-03-PLAN.md — GATE-04: RLS ARRAY rewrite of 14 policies (migration 10) + ADR-0003
+  - [ ] 00-04-PLAN.md — GATE-05: Haiku 3.5 → 4.5 rename across 5 docs
+  - [ ] 00-05-PLAN.md — GATE-01 (Anthropic ZDR outreach) + GATE-07 (DPA inventory)
+  - [ ] 00-06-PLAN.md — GATE-06 (professor calendar) + GATE-08 (video hosting ADR-0004)
+  - [ ] 00-07-PLAN.md — Closure: verify.sh + CLOSURE.md + REQUIREMENTS/STATE/PROJECT updates
 
 ### Phase 1: Data Foundation
 **Goal**: Supabase schema is live with all compliance infrastructure, Airtable data is migrated and validated, and the first coordinators can authenticate
@@ -167,7 +174,7 @@ Phases execute in sequence (0 → 1 → 2 → ... → 10). Parallel tracks noted
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 0. Pre-Track-A Gates | 0/TBD | Not started | - |
+| 0. Pre-Track-A Gates | 0/7 | Planned | - |
 | 1. Data Foundation | 0/TBD | Not started | - |
 | 2. Coordinator Tools | 0/TBD | Not started | - |
 | 3. Content Digitization | 0/TBD | Not started | - |
@@ -180,4 +187,4 @@ Phases execute in sequence (0 → 1 → 2 → ... → 10). Parallel tracks noted
 | 10. Polish + Launch | 0/TBD | Not started | - |
 
 ---
-*Last updated: 2026-05-17 after initialization*
+*Last updated: 2026-05-17 after Phase 0 planning*
