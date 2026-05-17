@@ -154,12 +154,13 @@ Three audiences, one system: **entrepreneurs** get a personalized operating syst
 
 ## Constraints
 
-- **Tech stack**: Next.js 15 (App Router) + TypeScript + Tailwind + shadcn/ui — Mason's default and aligns with the design-system spec
-- **Tech stack**: Supabase (Postgres + Auth + RLS + pgvector) — already chosen; migrations exist as code; aligns with `migration_plan.md`
-- **Tech stack**: Anthropic Claude (Sonnet 4.6 for chat surface, Haiku 3.5 for extraction + summarization) — best tool-use + best system-prompt adherence; cost discipline via Haiku for cheap parallel jobs
+- **Tech stack**: Next.js 16 (App Router) + TypeScript + Tailwind v4 + shadcn/ui — Mason's default and aligns with the design-system spec. (Research correction: was "Next.js 15" in `PROJECT_PLAN.md`; v16 is stable as of 2026-05-17. Middleware file is `proxy.ts` in v16.)
+- **Tech stack**: Supabase (Postgres + Auth + RLS + pgvector) — already chosen; migrations exist as code; aligns with `migration_plan.md`. **Two pre-Track-A migration fixes required:** (a) replace IVFFlat index in migration 7 with HNSW, (b) rewrite child-table RLS policies in migration 10 from `IN (SELECT ...)` to `= ANY(ARRAY(...))`. See `.planning/research/SUMMARY.md` findings 2 and 3.
+- **Tech stack**: Anthropic Claude — `claude-sonnet-4-6` for chat, `claude-haiku-4-5` for extraction + summarization. (Research correction: `PROJECT_PLAN.md` says "Haiku 3.5" — that model was retired 2026-02-19. Use Haiku 4.5.)
+- **Tech stack**: `motion` package (NOT `framer-motion` — library was rebranded). Current version 12.38.0.
 - **Tech stack**: Vercel for hosting, Resend for email, Twilio for SMS, PostHog for analytics — all aligned with Mason's defaults
 - **Timeline**: ~15 weeks (May–August 2026) — full Tracks A–J in one summer; "push the pace"
-- **Budget (AI)**: ~$50–200/month at pilot, ~$500–2,000/month at full rollout — enforce via prompt caching, Haiku for extraction, Batch API for digests, per-user token monitoring with alerts. Exact ceiling pending (Key Decision)
+- **Budget (AI)**: PROJECT_PLAN.md estimate is **3–5x understated** because Anthropic dropped default prompt-cache TTL from 1h to 5min in March 2026. Realistic: ~$150–600/month at pilot, ~$1,500–6,000/month at full rollout. Mitigation: explicit `"ttl": "1h"` on static system-prompt block (2x write cost, big read savings); Batch API for digests (50% off); per-user token monitoring with alerts. Exact ceiling pending (Key Decision)
 - **Compliance**: Notre Dame FERPA / IRB / data-residency review pending — relevant because we collect PII and process it with AI. Block production rollout until cleared.
 - **Security**: Existing Airtable PAT (`AIRTABLE_ACCESS_TOKEN` in `.env`) is over-scoped (full create on 25 bases). Rotate immediately on migration completion. Never log PII server-side. RLS enforced day one.
 - **Audience**: Mobile-heavy, often low-bandwidth (international cohorts in Haiti, Uganda, South Africa, India, Brazil). Performance and accessibility are first-class concerns, not polish phase.
