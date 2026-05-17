@@ -291,18 +291,170 @@ Deferred to a future milestone. Tracked but not in v1 roadmap.
 
 ## Traceability
 
-Empty initially. Populated by the roadmapper when ROADMAP.md is created. Each requirement maps to exactly one phase.
+Each requirement maps to exactly one phase. Populated by the roadmapper 2026-05-17.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| GATE-01 | Pre-Track-A | Pending |
-| GATE-02 | Pre-Track-A | Pending |
-| (... see ROADMAP.md after roadmapper runs) | | |
+| GATE-01 | Phase 0 | Pending |
+| GATE-02 | Phase 0 | Pending |
+| GATE-03 | Phase 0 | Pending |
+| GATE-04 | Phase 0 | Pending |
+| GATE-05 | Phase 0 | Pending |
+| GATE-06 | Phase 0 | Pending |
+| GATE-07 | Phase 0 | Pending |
+| GATE-08 | Phase 0 | Pending |
+| DATA-01 | Phase 1 | Pending |
+| DATA-02 | Phase 1 | Pending |
+| DATA-03 | Phase 1 | Pending |
+| DATA-04 | Phase 1 | Pending |
+| DATA-05 | Phase 1 | Pending |
+| DATA-06 | Phase 1 | Pending |
+| DATA-07 | Phase 1 | Pending |
+| DATA-08 | Phase 1 | Pending |
+| DATA-09 | Phase 1 | Pending |
+| DATA-10 | Phase 1 | Pending |
+| DATA-11 | Phase 1 | Pending |
+| DATA-12 | Phase 1 | Pending |
+| COMP-01 | Phase 1 | Pending |
+| COMP-02 | Phase 1 | Pending |
+| COMP-03 | Phase 1 | Pending |
+| COMP-05 | Phase 1 | Pending |
+| COMP-06 | Phase 1 | Pending |
+| COMP-07 | Phase 1 | Pending |
+| COMP-08 | Phase 1 | Pending |
+| COMP-09 | Phase 1 | Pending |
+| COMP-10 | Phase 1 | Pending |
+| AUTH-01 | Phase 1 | Pending |
+| AUTH-02 | Phase 1 | Pending |
+| AUTH-03 | Phase 1 | Pending |
+| AUTH-04 | Phase 1 | Pending |
+| AUTH-05 | Phase 1 | Pending |
+| AUTH-06 | Phase 1 | Pending |
+| AUTH-07 | Phase 1 | Pending |
+| AUTH-08 | Phase 1 | Pending |
+| COORD-01 | Phase 2 | Pending |
+| COORD-02 | Phase 2 | Pending |
+| COORD-03 | Phase 2 | Pending |
+| COORD-04 | Phase 2 | Pending |
+| COORD-05 | Phase 2 | Pending |
+| COORD-06 | Phase 2 | Pending |
+| COORD-07 | Phase 2 | Pending |
+| COORD-08 | Phase 2 | Pending |
+| COORD-09 | Phase 2 | Pending |
+| COORD-10 | Phase 2 | Pending |
+| COORD-11 | Phase 2 | Pending |
+| COORD-12 | Phase 2 | Pending |
+| CONS-01 | Phase 2 | Pending |
+| CONS-02 | Phase 2 | Pending |
+| CONS-03 | Phase 2 | Pending |
+| CONS-04 | Phase 2 | Pending |
+| CONS-05 | Phase 2 | Pending |
+| MENT-07 | Phase 2 | Pending |
+| CONTENT-01 | Phase 3 | Pending |
+| CONTENT-02 | Phase 3 | Pending |
+| CONTENT-03 | Phase 3 | Pending |
+| CONTENT-04 | Phase 3 | Pending |
+| CONTENT-05 | Phase 3 | Pending |
+| CONTENT-06 | Phase 3 | Pending |
+| CONTENT-07 | Phase 3 | Pending |
+| COMP-04 | Phase 4 | Pending |
+| DASH-01 | Phase 4 | Pending |
+| DASH-02 | Phase 4 | Pending |
+| DASH-03 | Phase 4 | Pending |
+| DASH-04 | Phase 4 | Pending |
+| DASH-05 | Phase 4 | Pending |
+| DASH-06 | Phase 4 | Pending |
+| DASH-07 | Phase 4 | Pending |
+| DASH-08 | Phase 4 | Pending |
+| DASH-09 | Phase 4 | Pending |
+| DASH-10 | Phase 4 | Pending |
+| DASH-11 | Phase 4 | Pending |
+| DASH-12 | Phase 4 | Pending |
+| DASH-13 | Phase 4 | Pending |
+| ADMIN-01 | Phase 4 | Pending |
+| ADMIN-02 | Phase 4 | Pending |
+| ADMIN-03 | Phase 4 | Pending |
+| AI-01 | Phase 5 | Pending |
+| AI-02 | Phase 5 | Pending |
+| AI-03 | Phase 5 | Pending |
+| AI-04 | Phase 5 | Pending |
+| AI-05 | Phase 5 | Pending |
+| AI-06 | Phase 5 | Pending |
+| AI-07 | Phase 5 | Pending |
+| AI-08 | Phase 5 | Pending |
+| AI-09 | Phase 5 | Pending |
+| AI-10 | Phase 5 | Pending |
+| AI-11 | Phase 5 | Pending |
+| AI-12 | Phase 5 | Pending |
+| AI-13 | Phase 5 | Pending |
+| AI-14 | Phase 5 | Pending |
+| AI-15 | Phase 5 | Pending |
+| AI-16 | Phase 5 | Pending |
+| AI-17 | Phase 5 | Pending |
+| AI-18 | Phase 5 | Pending |
+| AI-19 | Phase 5 | Pending |
+| AI-20 | Phase 5 | Pending |
+| ADMIN-04 | Phase 5 | Pending |
+| ADMIN-05 | Phase 5 | Pending |
+| CAPT-01 | Phase 6 | Pending |
+| CAPT-02 | Phase 6 | Pending |
+| CAPT-03 | Phase 6 | Pending |
+| CAPT-04 | Phase 6 | Pending |
+| CAPT-05 | Phase 6 | Pending |
+| MENT-01 | Phase 7 | Pending |
+| MENT-02 | Phase 7 | Pending |
+| MENT-03 | Phase 7 | Pending |
+| MENT-04 | Phase 7 | Pending |
+| MENT-05 | Phase 7 | Pending |
+| MENT-06 | Phase 7 | Pending |
+| SITE-01 | Phase 8 | Pending |
+| SITE-02 | Phase 8 | Pending |
+| SITE-03 | Phase 8 | Pending |
+| SITE-04 | Phase 8 | Pending |
+| SITE-05 | Phase 8 | Pending |
+| SITE-06 | Phase 8 | Pending |
+| SITE-07 | Phase 8 | Pending |
+| SITE-08 | Phase 8 | Pending |
+| SITE-09 | Phase 8 | Pending |
+| SITE-10 | Phase 8 | Pending |
+| SITE-11 | Phase 8 | Pending |
+| SITE-12 | Phase 8 | Pending |
+| FORM-01 | Phase 8 | Pending |
+| FORM-02 | Phase 8 | Pending |
+| FORM-03 | Phase 8 | Pending |
+| FORM-04 | Phase 8 | Pending |
+| FORM-05 | Phase 8 | Pending |
+| FORM-06 | Phase 8 | Pending |
+| FORM-07 | Phase 8 | Pending |
+| I18N-01 | Phase 8 | Pending |
+| I18N-02 | Phase 8 | Pending |
+| I18N-03 | Phase 8 | Pending |
+| I18N-04 | Phase 8 | Pending |
+| I18N-05 | Phase 8 | Pending |
+| I18N-06 | Phase 8 | Pending |
+| I18N-07 | Phase 8 | Pending |
+| SMS-01 | Phase 9 | Pending |
+| SMS-02 | Phase 9 | Pending |
+| SMS-03 | Phase 9 | Pending |
+| SMS-04 | Phase 9 | Pending |
+| SMS-05 | Phase 9 | Pending |
+| SMS-06 | Phase 9 | Pending |
+| LAUNCH-01 | Phase 10 | Pending |
+| LAUNCH-02 | Phase 10 | Pending |
+| LAUNCH-03 | Phase 10 | Pending |
+| LAUNCH-04 | Phase 10 | Pending |
+| LAUNCH-05 | Phase 10 | Pending |
+| LAUNCH-06 | Phase 10 | Pending |
+| LAUNCH-07 | Phase 10 | Pending |
+| LAUNCH-08 | Phase 10 | Pending |
+| LAUNCH-09 | Phase 10 | Pending |
 
-**Coverage (target):**
-- v1 requirements: 113 total (8 gates + 12 DATA + 10 COMP + 8 AUTH + 12 COORD + 5 CONS + 7 CONTENT + 13 DASH + 20 AI + 5 CAPT + 7 MENT + 12 SITE + 7 FORM + 7 I18N + 6 SMS + 5 ADMIN + 9 LAUNCH)
-- Mapped to phases: 0 (filled by roadmapper)
-- Unmapped: 113 (filled by roadmapper)
+**Coverage:**
+- v1 requirements: 153 total (8 GATE + 12 DATA + 10 COMP + 8 AUTH + 12 COORD + 5 CONS + 7 CONTENT + 13 DASH + 20 AI + 5 CAPT + 6 MENT + 12 SITE + 7 FORM + 7 I18N + 6 SMS + 5 ADMIN + 9 LAUNCH)
+- Mapped to phases: 153
+- Unmapped: 0
+
+Note: The original REQUIREMENTS.md listed "113 total" in the coverage target. The actual requirement count is 153 — each individual REQ-ID block was counted; the original total was understated by 40 items (the arithmetic in the parenthetical was already correct at 153).
 
 ---
 *Requirements defined: 2026-05-17*
