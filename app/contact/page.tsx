@@ -1,7 +1,6 @@
 import { SiteHeader } from '@/components/layout/site-header'
 import { SiteFooter } from '@/components/layout/site-footer'
 import { ContactForm } from './contact-form'
-import { Mail } from '@/components/ui/icons'
 
 export const metadata = {
   title: 'Contact — UPBI Ignite',
@@ -71,30 +70,72 @@ export default function ContactPage() {
                 <h2 className="font-display text-navy-900 text-xl font-bold">
                   By post
                 </h2>
-                <p className="text-ink-secondary mt-2 text-sm leading-relaxed">
+                <address className="text-ink-secondary not-italic mt-2 text-sm leading-relaxed">
                   McKenna Center for Human Development
                   <br />
-                  Mendoza College of Business
+                  &amp; Global Business
+                  <br />
+                  4139 Jenkins Nanovic Halls
                   <br />
                   University of Notre Dame
                   <br />
                   Notre Dame, IN 46556
+                </address>
+              </div>
+              <div>
+                <h2 className="font-display text-navy-900 text-xl font-bold">
+                  By phone
+                </h2>
+                <p className="text-ink-secondary mt-2 text-sm">
+                  <a
+                    href="tel:+15746319880"
+                    className="text-amber-700 hover:text-amber-800 font-semibold"
+                  >
+                    +1 574-631-9880
+                  </a>{' '}
+                  · Dr. Morris direct line
                 </p>
               </div>
               <div>
                 <h2 className="font-display text-navy-900 text-xl font-bold">
-                  By email
+                  Who answers what
                 </h2>
-                <a
-                  href="mailto:contact@upbi.org"
-                  className="text-amber-700 hover:text-amber-800 mt-2 inline-flex items-center gap-2 text-sm font-semibold"
-                >
-                  <Mail className="size-4" />
-                  contact@upbi.org
-                </a>
-                <p className="text-ink-muted mt-2 text-xs">
-                  [Placeholder email — replace before launch]
-                </p>
+                <ul className="text-ink-secondary mt-2 space-y-2 text-sm leading-relaxed">
+                  <li>
+                    <span className="text-ink font-semibold">
+                      Apply / mentor / general:
+                    </span>{' '}
+                    <a
+                      href="mailto:mespino6@nd.edu"
+                      className="text-amber-700 hover:text-amber-800"
+                    >
+                      mespino6@nd.edu
+                    </a>
+                  </li>
+                  <li>
+                    <span className="text-ink font-semibold">
+                      Partnering with UPBI:
+                    </span>{' '}
+                    <a
+                      href="mailto:mmorri24@nd.edu"
+                      className="text-amber-700 hover:text-amber-800"
+                    >
+                      mmorri24@nd.edu
+                    </a>{' '}
+                    (Dr. Morris)
+                  </li>
+                  <li>
+                    <span className="text-ink font-semibold">
+                      Press / donations:
+                    </span>{' '}
+                    <a
+                      href="mailto:mckennacenter@nd.edu"
+                      className="text-amber-700 hover:text-amber-800"
+                    >
+                      mckennacenter@nd.edu
+                    </a>
+                  </li>
+                </ul>
               </div>
               <div>
                 <h2 className="font-display text-navy-900 text-xl font-bold">

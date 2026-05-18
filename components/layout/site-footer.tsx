@@ -94,9 +94,26 @@ function SiteFooter() {
           {/* Brand column */}
           <div className="lg:col-span-1">
             <BrandMark variant="light" />
-            <p className="mt-4 text-sm leading-body text-navy-foreground/60 max-w-48">
-              The entrepreneur operating system for UPBI Ignite — powered by the
-              80 Steps to Sustainability curriculum.
+            <p className="mt-4 text-sm leading-body text-navy-foreground/60 max-w-56">
+              The entrepreneur operating system for UPBI — powered by the 80
+              Steps to Sustainability curriculum.
+            </p>
+            <address className="not-italic mt-5 text-xs leading-relaxed text-navy-foreground/60">
+              McKenna Center for Human
+              <br />
+              Development &amp; Global Business
+              <br />
+              4139 Jenkins Nanovic Halls
+              <br />
+              Notre Dame, IN 46556
+            </address>
+            <p className="mt-3 text-xs text-navy-foreground/60">
+              <a
+                href="mailto:mckennacenter@nd.edu"
+                className="hover:text-amber-400"
+              >
+                mckennacenter@nd.edu
+              </a>
             </p>
           </div>
 

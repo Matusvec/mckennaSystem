@@ -4,13 +4,22 @@ import { SiteHeader } from '@/components/layout/site-header'
 import { SiteFooter } from '@/components/layout/site-footer'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
+import { Badge } from '@/components/ui/badge'
 import { STAGES, MILESTONES } from '@/lib/data/steps'
-import { ArrowRight, BookOpen, MessageCircle, TrendingUp } from '@/components/ui/icons'
+import { PROFESSOR } from '@/lib/data/contacts'
+import { CITY_COUNT_AT_2025_MEETING } from '@/lib/data/cities'
+import {
+  ArrowRight,
+  BookOpen,
+  MessageCircle,
+  TrendingUp,
+  Award,
+} from '@/components/ui/icons'
 
 export const metadata = {
-  title: 'UPBI Ignite — An operating system for entrepreneurs',
+  title: 'UPBI Ignite — Build a business that lasts',
   description:
-    "Built on Dr. Morris's 80-step curriculum at the University of Notre Dame. Personalized to where your business actually is.",
+    "Dr. Michael H. Morris's 80-step curriculum, turned into the daily operating system that walks with you from idea to sustainable revenue.",
 }
 
 export default function HomePage() {
@@ -19,10 +28,11 @@ export default function HomePage() {
       <SiteHeader />
       <main id="main-content" className="bg-cream-100">
         <Hero />
-        <Outcomes />
+        <PhilosophyStrip />
         <CurriculumPreview />
         <NamedExpert />
         <HowItWorks />
+        <ProgramFacts />
         <FinalCta />
       </main>
       <SiteFooter />
@@ -42,7 +52,7 @@ function Hero() {
             fontFamily: 'var(--font-sans)',
           }}
         >
-          Notre Dame · McKenna Center for Human Development
+          Urban Poverty &amp; Business Initiative · Notre Dame
         </p>
         <h1
           className="font-display text-navy-900 max-w-3xl text-balance font-bold"
@@ -52,91 +62,70 @@ function Hero() {
             letterSpacing: '-0.02em',
           }}
         >
-          Eighty steps. One operating system for your business.
+          Build a business{' '}
+          <span style={{ fontStyle: 'italic' }}>that lasts</span>.
         </h1>
         <div
           aria-hidden="true"
           className="mt-7 h-[3px] w-14 rounded-full bg-amber-500"
         />
         <p className="text-ink-secondary mt-7 max-w-2xl text-lg leading-relaxed sm:text-xl">
-          Built on{' '}
-          <span className="text-ink font-semibold">Dr. Morris</span>
-          &apos;s curriculum at Notre Dame and grounded in{' '}
-          <span className="text-ink font-semibold">400+ entrepreneurs</span>{' '}
-          across <span className="text-ink font-semibold">~73 cities</span>.
-          Ignite knows where you are in your business — and what to do next.
+          Eighty steps, walked alongside coordinators and mentors who&apos;ve
+          done it before — grounded in {PROFESSOR.shortName}&apos;s research
+          at the McKenna Center for Human Development, free to enrolled
+          entrepreneurs in {CITY_COUNT_AT_2025_MEETING}+ partner cities.
         </p>
         <div className="mt-10 flex flex-wrap items-center gap-3">
           <Button asChild size="lg">
             <Link href={'/apply' as Route}>
-              Apply to the cohort
+              Apply to the next cohort
               <ArrowRight />
             </Link>
           </Button>
           <Button asChild size="lg" variant="outline">
             <Link href={'/programs' as Route}>Browse the 80 steps</Link>
           </Button>
+          <Button asChild size="lg" variant="ghost">
+            <Link href={'/cities/bring-ignite-to-my-city' as Route}>
+              Bring Ignite to your city
+            </Link>
+          </Button>
         </div>
-        <p className="text-ink-muted mt-8 text-sm">
-          Currently active in cities across the U.S., Latin America, and East
-          Africa.
-        </p>
       </div>
     </section>
   )
 }
 
-function Outcomes() {
-  const stats = [
-    {
-      value: '400+',
-      label: 'Entrepreneurs guided through the program',
-      note: 'lifetime cohort',
-    },
-    {
-      value: '~73',
-      label: 'Cities where Ignite alumni are operating today',
-      note: 'across three continents',
-    },
-    {
-      value: '2.3×',
-      label: 'Average Year-1 revenue growth among graduates',
-      note: '/* TODO: verify metric source */',
-    },
-  ]
+function PhilosophyStrip() {
   return (
-    <section className="border-border border-t bg-cream-50 px-6 py-20">
-      <div className="mx-auto max-w-5xl">
+    <section className="bg-navy-900 px-6 py-20 sm:py-24">
+      <div className="mx-auto max-w-4xl text-center">
         <p
-          className="text-ink-secondary mb-2 text-xs font-semibold uppercase"
+          className="mb-5 text-xs font-semibold uppercase"
           style={{
+            color: 'var(--color-gold-500)',
             letterSpacing: 'var(--tracking-eyebrow)',
             fontFamily: 'var(--font-sans)',
           }}
         >
-          Outcomes
+          Why we built this
         </p>
-        <h2 className="font-display text-navy-900 max-w-2xl text-3xl font-bold sm:text-4xl">
-          Earned, not promised.
-        </h2>
-        <div className="mt-12 grid gap-6 sm:grid-cols-3">
-          {stats.map((s) => (
-            <Card key={s.value} className="border-border bg-cream-100">
-              <CardContent className="p-8">
-                <div
-                  className="font-display text-navy-900 text-5xl font-bold"
-                  style={{ letterSpacing: '-0.03em' }}
-                >
-                  {s.value}
-                </div>
-                <p className="text-ink mt-3 text-base font-medium leading-snug">
-                  {s.label}
-                </p>
-                <p className="text-ink-muted mt-2 text-xs">{s.note}</p>
-              </CardContent>
-            </Card>
-          ))}
-        </div>
+        <blockquote
+          className="font-display text-cream-50 text-balance text-2xl font-semibold leading-snug sm:text-3xl md:text-4xl"
+          style={{ letterSpacing: '-0.01em' }}
+        >
+          “Poverty is not a characteristic of a person, but rather, their
+          situation.”
+        </blockquote>
+        <p className="text-cream-200 mx-auto mt-6 max-w-2xl text-base leading-relaxed sm:text-lg">
+          Anyone is capable of creating a sustainable enterprise. Our purpose
+          is to walk part of that journey hand-in-hand with entrepreneurs who
+          come from adverse circumstances — and for every step we help an
+          individual take, they take two more on their own.
+        </p>
+        <p className="text-cream-300 mt-5 text-xs">
+          — UPBI philosophy · Notre Dame
+        </p>
       </div>
     </section>
   )
@@ -158,14 +147,14 @@ function CurriculumPreview() {
             fontFamily: 'var(--font-sans)',
           }}
         >
-          The curriculum
+          The Stepwise Method
         </p>
         <h2 className="font-display text-navy-900 max-w-2xl text-balance text-3xl font-bold sm:text-4xl">
-          A curriculum, not a checklist.
+          80 steps. Three stages. Ten-plus months of walking together.
         </h2>
         <p className="text-ink-secondary mt-5 max-w-2xl text-lg leading-relaxed">
-          The 80 Steps to Sustainability cover everything from your first idea
-          to a stable, profitable business — organized across three stages.
+          Most plans skip ahead. We don&apos;t. Each step puts a building
+          block in place — strong enough to carry the next one.
         </p>
         <div className="mt-12 grid gap-6 md:grid-cols-3">
           {items.map(({ stage, href }) => {
@@ -197,7 +186,14 @@ function CurriculumPreview() {
           })}
         </div>
         <p className="text-ink-muted mt-8 text-sm">
-          {MILESTONES.length} of the 80 steps are celebrated as milestones.
+          {MILESTONES.length} of the 80 steps are celebrated as stage
+          graduations.{' '}
+          <Link
+            href={'/programs' as Route}
+            className="text-amber-700 hover:text-amber-800 font-semibold"
+          >
+            See the full list →
+          </Link>
         </p>
       </div>
     </section>
@@ -219,50 +215,72 @@ function NamedExpert() {
             Earned authority
           </p>
           <h2 className="font-display text-navy-900 max-w-md text-balance text-3xl font-bold sm:text-4xl">
-            Dr. Morris&apos;s research, in your business.
+            {PROFESSOR.shortName}&apos;s research, in your business.
           </h2>
           <div className="bg-amber-500 mt-5 h-[2px] w-10 rounded-full" />
           <div className="text-ink-secondary mt-6 space-y-4 text-base leading-relaxed">
             <p>
-              For over a decade, Dr. Morris has studied what actually
-              makes small businesses survive their first three years — the
-              ones that don&apos;t close, the ones that hire their first
-              employee, the ones that reach stable revenue.
+              {PROFESSOR.fullName} has spent his career studying what
+              actually moves entrepreneurs from idea to sustainable revenue
+              — especially entrepreneurs who started without capital,
+              networks, or family runway.
             </p>
             <p>
-              The 80 steps come from that research. They aren&apos;t a
-              motivational checklist — they&apos;re a sequence informed by
-              hundreds of entrepreneurs who&apos;ve walked the same road, with
-              the order chosen because the early steps make the later steps
-              possible.
+              The 80 Steps to Sustainability are the durable framework that
+              came out of that work, refined across cohorts in over thirty
+              partner cities. The Stepwise Method, the Profit Model, the
+              guerrilla-marketing toolkit, the eight-week bootcamp — all of
+              it ladders up to one belief: the order of the work matters as
+              much as the work itself.
             </p>
             <p>
-              Ignite turns that body of research into a daily companion: it
-              knows where you are, what you&apos;re ready for next, and how to
+              Ignite turns that body of research into a daily companion. It
+              knows where you are, what you&apos;re ready for, and how to
               ask for help when you&apos;re stuck.
             </p>
+          </div>
+          <div className="mt-8">
+            <Button asChild variant="outline">
+              <Link href={'/research' as Route}>
+                See the research <ArrowRight />
+              </Link>
+            </Button>
           </div>
         </div>
         <div>
           <Card className="bg-cream-100 border-border overflow-hidden">
             <div
               className="bg-navy-900 flex aspect-[4/5] items-center justify-center"
-              aria-label="Portrait photo of Dr. Morris — placeholder"
+              aria-label={`Portrait photo of ${PROFESSOR.fullName} — placeholder`}
             >
               <p className="text-cream-50 px-6 text-center text-sm font-medium">
-                Portrait of Dr. Morris
+                Portrait of {PROFESSOR.fullName}
                 <br />
                 <span className="text-cream-200 text-xs">photo coming</span>
               </p>
             </div>
             <CardContent className="p-6">
               <p className="font-display text-navy-900 text-xl font-bold">
-                Dr. Morris
+                {PROFESSOR.fullName}
               </p>
               <p className="text-ink-secondary mt-1 text-sm">
-                [PhD title], Mendoza College of Business
+                Director, UPBI · McKenna Center for Human Development &amp;
+                Global Business
               </p>
-              <p className="text-ink-muted mt-1 text-xs">University of Notre Dame</p>
+              <p className="text-ink-muted mt-1 text-xs">
+                Mendoza College of Business · University of Notre Dame
+              </p>
+              <div className="border-border mt-4 border-t pt-4">
+                <p className="text-ink-muted text-xs">
+                  <a
+                    href={`mailto:${PROFESSOR.email}`}
+                    className="text-amber-700 hover:text-amber-800 font-semibold"
+                  >
+                    {PROFESSOR.email}
+                  </a>{' '}
+                  · {PROFESSOR.phone}
+                </p>
+              </div>
             </CardContent>
           </Card>
         </div>
@@ -275,21 +293,21 @@ function HowItWorks() {
   const steps = [
     {
       icon: MessageCircle,
-      title: 'Onboard conversationally.',
+      title: 'Onboard in three minutes.',
       body:
-        'No 30-field form. Ignite asks where you are in your business, captures the basics, and places you in the right starting step.',
+        "No 30-field form. The Guide asks where you are, captures the basics, and places you on the right step — not the first step.",
     },
     {
       icon: BookOpen,
-      title: 'Follow your personalized step path.',
+      title: 'Walk the 80 steps with your coordinator.',
       body:
-        'Each step shows you what to read, what to do, and what to come back with — paced to your stage, not to a class calendar.',
+        'Each step gives you the lecture, the worksheet, and one specific outcome to come back with. Your coordinator logs what you cover — you don&apos;t fill out a survey.',
     },
     {
       icon: TrendingUp,
       title: 'Ask the Financial Guide anything.',
       body:
-        "When you're stuck, the Guide answers grounded in Dr. Morris's lectures — with a citation back to the step it came from.",
+        "Stuck on pricing, cash flow, hiring? The Guide answers grounded in Dr. Morris's lectures — and shows you the step it learned from.",
     },
   ]
   return (
@@ -320,14 +338,95 @@ function HowItWorks() {
               <h3 className="font-display text-navy-900 text-xl font-bold">
                 {s.title}
               </h3>
-              <p className="text-ink-secondary mt-3 text-sm leading-relaxed">
-                {s.body}
-              </p>
+              <p
+                className="text-ink-secondary mt-3 text-sm leading-relaxed"
+                dangerouslySetInnerHTML={{ __html: s.body }}
+              />
             </div>
           ))}
         </div>
       </div>
     </section>
+  )
+}
+
+function ProgramFacts() {
+  return (
+    <section className="bg-cream-50 border-border border-t px-6 py-16">
+      <div className="mx-auto max-w-5xl">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <Fact
+            value={`${CITY_COUNT_AT_2025_MEETING}+`}
+            label="Partner cities"
+            note="Across the U.S., Latin America, and East Africa"
+          />
+          <Fact
+            value="10+"
+            label="Months per cohort"
+            note="Eight-week bootcamp plus on-the-job walkthrough"
+          />
+          <Fact
+            value="80"
+            label="Activity steps"
+            note="Each with a specific, completable outcome"
+          />
+          <Fact
+            value="17"
+            label="Lecture videos"
+            note="Dr. Morris's intro track on the entrepreneurial mindset"
+          />
+        </div>
+        <Card className="mt-8 border-amber-200 bg-amber-50/60">
+          <CardContent className="p-6">
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <div className="flex items-center gap-3">
+                <Award
+                  aria-hidden="true"
+                  className="text-gold-700 size-5"
+                />
+                <div>
+                  <p className="text-navy-900 text-sm font-semibold uppercase tracking-wide">
+                    The Michael H. Boyce Awards
+                  </p>
+                  <p className="text-ink-secondary mt-1 text-sm">
+                    Annual recognition for entrepreneurs who&apos;ve made the
+                    full journey across the 80 steps.
+                  </p>
+                </div>
+              </div>
+              <Button asChild variant="ghost" size="sm">
+                <Link href={'/about#boyce-awards' as Route}>
+                  Learn more <ArrowRight />
+                </Link>
+              </Button>
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+    </section>
+  )
+}
+
+function Fact({
+  value,
+  label,
+  note,
+}: {
+  value: string
+  label: string
+  note: string
+}) {
+  return (
+    <div className="bg-cream-100 border-border rounded-lg border p-5">
+      <p
+        className="font-display text-navy-900 text-4xl font-bold"
+        style={{ letterSpacing: '-0.03em' }}
+      >
+        {value}
+      </p>
+      <p className="text-ink mt-2 text-sm font-semibold">{label}</p>
+      <p className="text-ink-muted mt-1 text-xs leading-relaxed">{note}</p>
+    </div>
   )
 }
 
@@ -343,26 +442,39 @@ function FinalCta() {
             fontFamily: 'var(--font-sans)',
           }}
         >
-          The next cohort
+          Two ways in
         </p>
         <h2
           className="font-display text-cream-50 text-balance text-4xl font-bold sm:text-5xl"
           style={{ letterSpacing: '-0.02em' }}
         >
-          Build your business with people who&apos;ve already done it.
+          For entrepreneurs and for cities.
         </h2>
         <p className="text-cream-200 mx-auto mt-5 max-w-xl text-lg leading-relaxed">
-          Applications take about 5 minutes. We review every one — usually
-          within a week.
+          If you&apos;re an entrepreneur in one of our partner cities, apply
+          to the next cohort. If you&apos;re leading a city program that
+          wants to host UPBI, talk to {PROFESSOR.shortName} directly.
         </p>
-        <div className="mt-9">
+        <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
           <Button asChild size="lg">
             <Link href={'/apply' as Route}>
-              Start your application
+              Apply as an entrepreneur
               <ArrowRight />
             </Link>
           </Button>
+          <Button asChild size="lg" variant="outline">
+            <Link href={'/cities/bring-ignite-to-my-city' as Route}>
+              Bring Ignite to my city
+            </Link>
+          </Button>
         </div>
+        <p className="text-cream-300 mt-6 text-xs">
+          <Badge variant="muted" className="mr-1 text-[10px]">
+            Free
+          </Badge>
+          UPBI is a research program of the McKenna Center. Always free to
+          enrolled entrepreneurs.
+        </p>
       </div>
     </section>
   )
