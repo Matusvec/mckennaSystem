@@ -40,7 +40,7 @@ Eleven phases transform a scattered WordPress + Airtable + Google Sheets + Googl
   - [x] 00-03-PLAN.md — GATE-04: RLS ARRAY rewrite of 14 policies (migration 10) + ADR-0003
   - [x] 00-04-PLAN.md — GATE-05: Haiku 3.5 → 4.5 rename across 5 docs
   - [~] 00-05-PLAN.md — GATE-01 (Anthropic ZDR outreach) + GATE-07 (DPA inventory) [DRAFT MODE: artifacts staged; GATE-01 + GATE-07 open pending Mason's outreach + reply]
-  - [ ] 00-06-PLAN.md — GATE-06 (professor calendar) + GATE-08 (video hosting ADR-0004)
+  - [~] 00-06-PLAN.md — GATE-06 (professor calendar) + GATE-08 (video hosting ADR-0004) [DRAFT MODE: email draft + calendar placeholder + ADR-0004 open stub; GATE-06 + GATE-08 open pending Mason's professor outreach + reply]
   - [ ] 00-07-PLAN.md — Closure: verify.sh + CLOSURE.md + REQUIREMENTS/STATE/PROJECT updates
 
 ### Phase 1: Data Foundation
@@ -174,7 +174,7 @@ Phases execute in sequence (0 → 1 → 2 → ... → 10). Parallel tracks noted
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 0. Pre-Track-A Gates | 5/7 | In Progress (2 gates PARTIAL — see GATE-01, GATE-07) |  |
+| 0. Pre-Track-A Gates | 6/7 | In Progress (4 gates PARTIAL — see GATE-01, GATE-06, GATE-07, GATE-08) |  |
 | 1. Data Foundation | 0/TBD | Not started | - |
 | 2. Coordinator Tools | 0/TBD | Not started | - |
 | 3. Content Digitization | 0/TBD | Not started | - |
