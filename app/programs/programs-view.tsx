@@ -3,14 +3,23 @@
 import * as React from 'react'
 import Link from 'next/link'
 import type { Route } from 'next'
-import { STEPS, STAGES, MILESTONES, type Stage } from '@/lib/data/steps'
+import {
+  STEPS,
+  STAGES,
+  MILESTONES,
+  TOPICS,
+  getTopic,
+  type Stage,
+  type Topic,
+} from '@/lib/data/steps'
 import { Badge } from '@/components/ui/badge'
 import { Award } from '@/components/ui/icons'
 import { cn } from '@/lib/utils'
 
-type Filter = 'all' | 'milestones' | Stage
+type StageFilter = 'all' | 'milestones' | Stage
+type TopicFilter = 'all' | Topic
 
-const FILTERS: { value: Filter; label: string }[] = [
+const STAGE_FILTERS: { value: StageFilter; label: string }[] = [
   { value: 'all', label: 'All steps' },
   { value: 'milestones', label: `Milestones (${MILESTONES.length})` },
   { value: 'planning', label: STAGES.planning.label },
@@ -18,14 +27,31 @@ const FILTERS: { value: Filter; label: string }[] = [
   { value: 'stabilization', label: STAGES.stabilization.label },
 ]
 
+const TOPIC_ORDER: Topic[] = [
+  'entrepreneurship',
+  'planning_strategy',
+  'operations',
+  'marketing',
+  'financials',
+  'people',
+  'legal',
+  'technology',
+  'leadership',
+]
+
 export function ProgramsView() {
-  const [filter, setFilter] = React.useState<Filter>('all')
+  const [stageFilter, setStageFilter] = React.useState<StageFilter>('all')
+  const [topicFilter, setTopicFilter] = React.useState<TopicFilter>('all')
 
   const filtered = React.useMemo(() => {
-    if (filter === 'all') return STEPS
-    if (filter === 'milestones') return STEPS.filter((s) => s.isMilestone)
-    return STEPS.filter((s) => s.stage === filter)
-  }, [filter])
+    let list = STEPS
+    if (stageFilter === 'milestones') list = list.filter((s) => s.isMilestone)
+    else if (stageFilter !== 'all')
+      list = list.filter((s) => s.stage === stageFilter)
+    if (topicFilter !== 'all')
+      list = list.filter((s) => getTopic(s.number) === topicFilter)
+    return list
+  }, [stageFilter, topicFilter])
 
   const grouped = React.useMemo(() => {
     const byStage: Record<Stage, typeof STEPS> = {
@@ -40,24 +66,73 @@ export function ProgramsView() {
   return (
     <div className="px-6 py-12">
       <div className="mx-auto max-w-5xl">
-        <div className="bg-cream-50 border-border sticky top-16 z-20 -mx-2 mb-8 flex flex-wrap gap-2 rounded-lg border p-2 shadow-sm">
-          {FILTERS.map((f) => (
+        <div className="bg-cream-50 border-border sticky top-16 z-20 -mx-2 mb-3 space-y-2 rounded-lg border p-2 shadow-sm">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-ink-muted ml-1 mr-2 text-xs font-semibold uppercase tracking-wide">
+              Stage
+            </span>
+            {STAGE_FILTERS.map((f) => (
+              <button
+                key={f.value}
+                type="button"
+                onClick={() => setStageFilter(f.value)}
+                className={cn(
+                  'rounded-md px-3 py-1.5 text-sm font-semibold transition',
+                  'focus-visible:outline-amber-500 focus-visible:outline-2 focus-visible:outline-offset-2',
+                  stageFilter === f.value
+                    ? 'bg-navy-900 text-cream-50'
+                    : 'text-ink-secondary hover:bg-cream-200 hover:text-ink',
+                )}
+              >
+                {f.label}
+              </button>
+            ))}
+          </div>
+          <div className="border-border flex flex-wrap items-center gap-2 border-t pt-2">
+            <span className="text-ink-muted ml-1 mr-2 text-xs font-semibold uppercase tracking-wide">
+              Topic
+            </span>
             <button
-              key={f.value}
               type="button"
-              onClick={() => setFilter(f.value)}
+              onClick={() => setTopicFilter('all')}
               className={cn(
-                'rounded-md px-3 py-1.5 text-sm font-semibold transition',
+                'rounded-md px-3 py-1.5 text-xs font-semibold transition',
                 'focus-visible:outline-amber-500 focus-visible:outline-2 focus-visible:outline-offset-2',
-                filter === f.value
-                  ? 'bg-navy-900 text-cream-50'
+                topicFilter === 'all'
+                  ? 'bg-amber-500 text-ink'
                   : 'text-ink-secondary hover:bg-cream-200 hover:text-ink',
               )}
             >
-              {f.label}
+              Any
             </button>
-          ))}
+            {TOPIC_ORDER.map((t) => (
+              <button
+                key={t}
+                type="button"
+                onClick={() => setTopicFilter(t)}
+                className={cn(
+                  'rounded-md px-3 py-1.5 text-xs font-semibold transition',
+                  'focus-visible:outline-amber-500 focus-visible:outline-2 focus-visible:outline-offset-2',
+                  topicFilter === t
+                    ? 'bg-amber-500 text-ink'
+                    : 'text-ink-secondary hover:bg-cream-200 hover:text-ink',
+                )}
+              >
+                {TOPICS[t].label}
+              </button>
+            ))}
+          </div>
         </div>
+        {topicFilter !== 'all' && (
+          <p className="text-ink-muted mb-6 text-sm">
+            Showing{' '}
+            <span className="text-ink font-semibold">
+              {filtered.length} step{filtered.length === 1 ? '' : 's'}
+            </span>{' '}
+            in <span className="text-ink font-semibold">{TOPICS[topicFilter].label}</span>{' '}
+            — {TOPICS[topicFilter].description}
+          </p>
+        )}
 
         {(['planning', 'launch', 'stabilization'] as Stage[]).map((stage) => {
           const items = grouped[stage]

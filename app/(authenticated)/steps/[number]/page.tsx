@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import type { Route } from 'next'
-import { getStep, STAGES, STEPS } from '@/lib/data/steps'
+import { getStep, STAGES, STEPS, TOPICS, getTopic } from '@/lib/data/steps'
 import {
   Card,
   CardContent,
@@ -41,6 +41,7 @@ export default async function StepDetailPage({ params }: Params) {
   if (!step) notFound()
 
   const stage = STAGES[step.stage]
+  const topic = TOPICS[getTopic(step.number)]
   const prev = stepNum > 1 ? STEPS[stepNum - 2] : null
   const next = stepNum < STEPS.length ? STEPS[stepNum] : null
 
@@ -66,15 +67,13 @@ export default async function StepDetailPage({ params }: Params) {
           <Badge variant="muted" className="text-xs">
             {stage.label} · Steps {stage.range[0]}–{stage.range[1]}
           </Badge>
+          <Badge variant="amber" className="text-xs">
+            {topic.label}
+          </Badge>
           {step.isMilestone && (
             <Badge variant="gold" className="text-xs">
               <Award className="size-3" />
               Milestone
-            </Badge>
-          )}
-          {step.category && (
-            <Badge variant="outline" className="text-xs">
-              {step.category}
             </Badge>
           )}
         </div>
