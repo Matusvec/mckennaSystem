@@ -51,6 +51,27 @@ Plan 00-07 (phase closure) cannot run honestly until those four placeholders fli
 
 Total: **14 feature commits**, all atomic, all conventional, all building clean. `pnpm typecheck` / `pnpm lint --max-warnings 0` / `pnpm build` all pass after each commit.
 
+---
+
+## Audit-driven revamp (session 2 — 2026-05-18 afternoon)
+
+After the SITE-AUDIT + SITE-UPDATE-PLAN landed (`71d52dc`), a five-commit revamp lifted real content and structure from upbi.org / igniteupbi.org into the new app:
+
+| Commit | What it does |
+|--------|--------------|
+| `775c784` | **Data layer** — adds Topic taxonomy (9 igniteupbi categories) to `steps.ts`, plus `cities.ts`, `intro-videos.ts`, `financial-literacy.ts`, `contacts.ts`. Resolves `[PROFESSOR NAME]` → Dr. Michael H. Morris across 11 files. |
+| `f0a15a7` | **Public content rewrite** — home hero now "Build a business that lasts" (lifted from igniteupbi.org). About leads with the verbatim UPBI philosophy paragraph in a left-amber-rule blockquote. New Boyce Awards section. Real address, real phone, routed inquiry-type emails. Removes the unverified 2.3× metric. |
+| `41dcc67` | **New public pages** — `/cities`, `/cities/[slug]`, `/cities/bring-ignite-to-my-city`, `/research`. Per-city template replaces upbi.org's broken `/upbi-description-{city}/` pattern; inquiry form routes to Dr. Morris directly. |
+| `ed793cd` | **Library + tools** — `/library` hub, `/library/intro-track` (17 lecture videos), `/library/financial-literacy` (10 modules), `/tools/profit-model` (native React rebuild of Newton calculator). Adds Topic filter to `/programs` and topic badge to step detail. |
+| `816e70b` | **Coordinator zone** — `/coordinator/playbook`, `/coordinator/bootcamp` (8-week curriculum index), `/coordinator/mentoring` (5-section playbook), `/admin/cities` CRUD stub. Internal-facing program content from upbi.org gets a gated home. |
+
+**Headline outcomes:**
+
+- The biggest content win: the **17 lecture videos already exist** on igniteupbi.org's Google Drive — `intro-videos.ts` is seeded with their titles, subtitles, and category groupings. Phase 3 Content Digitization just needs transcription + chunking.
+- Every `[PROFESSOR NAME]` placeholder is gone. Dr. Michael H. Morris (mmorri24@nd.edu, +1 574-631-9880) is now the named expert across the site.
+- The verbatim UPBI philosophy paragraph is the centerpiece of `/about` — far better marketing copy than any synthetic version.
+- Total route count: **33+ routes** building clean (`pnpm build` shows 33 in the route table).
+
 ### Routes that compile
 
 Public (static): `/`, `/about`, `/accessibility`, `/apply`, `/auth/auth-code-error`, `/contact`, `/login`, `/mentors`, `/privacy`, `/programs`, `/terms`, `/workshops`, `/not-found`.
