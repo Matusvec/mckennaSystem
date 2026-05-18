@@ -44,16 +44,20 @@ Plan 00-07 (phase closure) cannot run honestly until those four placeholders fli
 | `fa646c5` | Phase 5 — Financial Guide | `/guide` chat UI + `/api/guide` mock endpoint exercising citation chips, extracted-data confirmation, guardrail messaging |
 | `b5ddff0` | Phase 2 — Coordinator Tools | `/coordinator` SBDC-style entry screen with autosave indicator + quick-add modal |
 | `17af87e` | Phase 3/5 — Admin helpers | `/admin`, `/admin/eval/rag` (RAG verification tool with mock retrieval), `/admin/eval`, `/admin/content` (step content editor with stage filter) |
+| `8ca6f9b` | Phase 7 — Cohort + Mentor | `/cohort` (anonymous activity feed, no leaderboard), `/dashboard/help` (constrained-need menu + urgency), `/admin/cohorts` (list-only stub) |
+| `1675677` | Phase 4 — Celebration + Preferences | `/milestone/[step]` (gold-ringed celebration with confetti + inline certificate placeholder), `/preferences` (email cadence, AI consent, language toggles) |
+| `18fe235` | Legal + Phase 8 | `/privacy`, `/terms`, `/accessibility`, `/workshops`. Fixes dangling footer/AppShell links (`/curriculum` → `/programs`, `/dashboard/guide` → `/guide`) |
+| `cfebd31` | Phase 4 — Onboarding | `/onboarding` conversational flow (chat-style, 8 turns, no forms) |
 
-Total: 9 feature commits, all atomic, all conventional, all building clean. `pnpm typecheck` / `pnpm lint --max-warnings 0` / `pnpm build` all pass after each commit.
+Total: **14 feature commits**, all atomic, all conventional, all building clean. `pnpm typecheck` / `pnpm lint --max-warnings 0` / `pnpm build` all pass after each commit.
 
 ### Routes that compile
 
-Public (static): `/`, `/about`, `/apply`, `/auth/auth-code-error`, `/contact`, `/login`, `/mentors`, `/programs`, `/not-found`.
-Authenticated (dynamic, gated by `requireUser()`): `/dashboard`, `/steps`, `/steps/[number]`, `/progress`, `/guide`, `/coordinator`, `/admin`, `/admin/eval/rag`, `/admin/eval`, `/admin/content`.
+Public (static): `/`, `/about`, `/accessibility`, `/apply`, `/auth/auth-code-error`, `/contact`, `/login`, `/mentors`, `/privacy`, `/programs`, `/terms`, `/workshops`, `/not-found`.
+Authenticated (dynamic, gated by `requireUser()`): `/dashboard`, `/dashboard/help`, `/steps`, `/steps/[number]`, `/progress`, `/guide`, `/coordinator`, `/cohort`, `/milestone/[step]`, `/onboarding`, `/preferences`, `/admin`, `/admin/eval/rag`, `/admin/eval`, `/admin/content`, `/admin/cohorts`.
 API/handlers: `/api/guide`, `/auth/callback`, `/logout`, `/proxy` (Next 16 middleware).
 
-22 routes total in the `pnpm build` output.
+**31 routes total** in the `pnpm build` output.
 
 ## What is NOT done — explicit list
 
