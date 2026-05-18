@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { Fraunces, Plus_Jakarta_Sans } from 'next/font/google'
+import { Toaster } from '@/components/ui/sonner'
 import './globals.css'
 
 /**
@@ -33,8 +34,8 @@ export const metadata: Metadata = {
 }
 
 /**
- * Root layout — wraps every route with fonts, metadata, and the global CSS.
- * Design-system providers (theme, toast, etc.) will be added here in later tasks.
+ * Root layout — wraps every route with fonts, metadata, global CSS,
+ * site-wide toast provider, and accessibility skip link.
  */
 export default function RootLayout({
   children,
@@ -43,7 +44,20 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${fraunces.variable} ${plusJakartaSans.variable}`}>
-      <body>{children}</body>
+      <body className="bg-cream-100 text-ink antialiased">
+        {/* Accessibility skip link — visible on keyboard focus, hidden otherwise */}
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[9999] focus:rounded focus:bg-amber-500 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white focus:shadow-warm-md focus:outline-none"
+        >
+          Skip to main content
+        </a>
+
+        {children}
+
+        {/* Site-wide toast notifications (sonner) */}
+        <Toaster />
+      </body>
     </html>
   )
 }
