@@ -77,7 +77,7 @@ const NAV_ITEMS: NavItem[] = [
   { label: 'Progress', href: '/progress', icon: TrendingUp },
   { label: 'Guide', href: '/guide', icon: MessageCircle },
   { label: 'Cohort', href: '/cohort', icon: Users },
-  { label: 'Curriculum', href: '/curriculum', icon: BookOpen },
+  { label: 'Curriculum', href: '/programs', icon: BookOpen },
 ]
 
 // ---------------------------------------------------------------------------

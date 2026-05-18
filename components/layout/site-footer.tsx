@@ -27,8 +27,8 @@ const QUICK_LINKS = [
 ] as const
 
 const RESOURCES = [
-  { label: '80 Steps Curriculum', href: '/curriculum' },
-  { label: 'Financial Guide', href: '/dashboard/guide' },
+  { label: '80 Steps Curriculum', href: '/programs' },
+  { label: 'Financial Guide', href: '/guide' },
   { label: 'Workshop Calendar', href: '/workshops' },
   { label: 'Mentor Network', href: '/mentors' },
 ] as const
