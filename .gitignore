@@ -1,10 +1,46 @@
-.env
-.env.local
-.env.*.local
-node_modules/
-.next/
-.DS_Store
+# Python
 *.pyc
 __pycache__/
 .venv/
 venv/
+
+# Environment variables — never commit real secrets
+.env
+.env.local
+.env*.local
+.env.production
+
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Next.js
+.next/
+out/
+
+# Production builds
+build/
+dist/
+
+# Vercel
+.vercel
+
+# TypeScript
+*.tsbuildinfo
+# next-env.d.ts is intentionally tracked (Next.js docs: commit this file)
+
+# OS / editor
+.DS_Store
+*.swp
+*.swo
+.idea/
+.vscode/settings.json
+
+# Debug logs
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Turbopack
+.turbo/

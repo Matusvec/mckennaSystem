@@ -1,0 +1,33 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens live here as CSS custom properties via the @theme directive.
+ * This is the Tailwind v4 CSS-first approach — no tailwind.config.ts needed
+ * for tokens. The design-system task will expand this @theme block with the
+ * full UPBI Ignite palette (ND navy, ND gold, amber, warm cream) and
+ * typography scale.
+ *
+ * Fonts are loaded via next/font in app/layout.tsx and wired in here.
+ */
+
+@theme {
+  /* Typography — wired to next/font CSS variables from layout.tsx */
+  --font-sans: var(--font-plus-jakarta-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
+
+  /* Placeholder neutral palette — design-system task replaces these */
+  --color-background: #fafaf9;
+  --color-foreground: #1c1917;
+}
+
+/*
+ * Base layer: set body defaults.
+ * Real brand colors and typography scale land in the design-system task.
+ */
+body {
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
