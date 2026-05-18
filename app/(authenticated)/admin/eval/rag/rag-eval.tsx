@@ -202,7 +202,7 @@ function mockSearch(query: string): Result[] {
       step_number: s.number,
       step_title: s.title,
       similarity: Math.min(0.99, score),
-      excerpt: `[Lecture excerpt for Step ${s.number}. Real text arrives in Phase 3 when [PROFESSOR NAME]'s curriculum is chunked into document_chunks.]`,
+      excerpt: `[Lecture excerpt for Step ${s.number}. Real text arrives in Phase 3 when Dr. Morris's curriculum is chunked into document_chunks.]`,
     }
   })
     .sort((a, b) => b.similarity - a.similarity)

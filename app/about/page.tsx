@@ -5,7 +5,7 @@ import { Card, CardContent } from '@/components/ui/card'
 export const metadata = {
   title: 'About — UPBI Ignite',
   description:
-    'Why Ignite exists. About the McKenna Center, [PROFESSOR NAME], and the principles behind the program.',
+    'Why Ignite exists. About the McKenna Center, Dr. Morris, and the principles behind the program.',
 }
 
 const PRINCIPLES = [
@@ -165,17 +165,17 @@ function Professor() {
           <Card className="bg-cream-100 border-border overflow-hidden">
             <div
               className="bg-navy-900 flex aspect-[4/5] items-center justify-center"
-              aria-label="Portrait photo of [PROFESSOR NAME] — placeholder"
+              aria-label="Portrait photo of Dr. Morris — placeholder"
             >
               <p className="text-cream-50 px-6 text-center text-sm font-medium">
-                Portrait of [PROFESSOR NAME]
+                Portrait of Dr. Morris
                 <br />
                 <span className="text-cream-200 text-xs">photo coming</span>
               </p>
             </div>
             <CardContent className="p-6">
               <p className="font-display text-navy-900 text-xl font-bold">
-                [PROFESSOR NAME]
+                Dr. Morris
               </p>
               <p className="text-ink-secondary mt-1 text-sm">
                 [PhD title], Mendoza College of Business
@@ -194,7 +194,7 @@ function Professor() {
             About the professor
           </p>
           <h2 className="font-display text-navy-900 text-3xl font-bold">
-            [PROFESSOR NAME].
+            Dr. Morris.
           </h2>
           <div className="text-ink-secondary mt-6 space-y-5 text-base leading-relaxed">
             <p>

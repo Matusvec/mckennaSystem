@@ -50,7 +50,7 @@ const WORKSHOPS = [
   {
     id: 'w4',
     title: 'When your idea collides with reality (open Q&A)',
-    instructor: '[PROFESSOR NAME]',
+    instructor: 'Dr. Morris',
     date: '2026-06-18',
     time: '5:30 PM ET',
     format: 'Virtual · Zoom',

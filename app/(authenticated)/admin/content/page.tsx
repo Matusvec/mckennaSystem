@@ -21,7 +21,7 @@ export default function ContentPage() {
         </h1>
         <p className="text-ink-secondary mt-2 max-w-2xl text-sm leading-relaxed">
           Edit lecture text, attach worksheets, update video links. Edits are
-          versioned and routed to [PROFESSOR NAME] for sign-off before they
+          versioned and routed to Dr. Morris for sign-off before they
           ship.
         </p>
       </header>

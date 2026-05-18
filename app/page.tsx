@@ -10,7 +10,7 @@ import { ArrowRight, BookOpen, MessageCircle, TrendingUp } from '@/components/ui
 export const metadata = {
   title: 'UPBI Ignite — An operating system for entrepreneurs',
   description:
-    "Built on [PROFESSOR NAME]'s 80-step curriculum at the University of Notre Dame. Personalized to where your business actually is.",
+    "Built on Dr. Morris's 80-step curriculum at the University of Notre Dame. Personalized to where your business actually is.",
 }
 
 export default function HomePage() {
@@ -60,7 +60,7 @@ function Hero() {
         />
         <p className="text-ink-secondary mt-7 max-w-2xl text-lg leading-relaxed sm:text-xl">
           Built on{' '}
-          <span className="text-ink font-semibold">[PROFESSOR NAME]</span>
+          <span className="text-ink font-semibold">Dr. Morris</span>
           &apos;s curriculum at Notre Dame and grounded in{' '}
           <span className="text-ink font-semibold">400+ entrepreneurs</span>{' '}
           across <span className="text-ink font-semibold">~73 cities</span>.
@@ -219,12 +219,12 @@ function NamedExpert() {
             Earned authority
           </p>
           <h2 className="font-display text-navy-900 max-w-md text-balance text-3xl font-bold sm:text-4xl">
-            [PROFESSOR NAME]&apos;s research, in your business.
+            Dr. Morris&apos;s research, in your business.
           </h2>
           <div className="bg-amber-500 mt-5 h-[2px] w-10 rounded-full" />
           <div className="text-ink-secondary mt-6 space-y-4 text-base leading-relaxed">
             <p>
-              For over a decade, [PROFESSOR NAME] has studied what actually
+              For over a decade, Dr. Morris has studied what actually
               makes small businesses survive their first three years — the
               ones that don&apos;t close, the ones that hire their first
               employee, the ones that reach stable revenue.
@@ -247,17 +247,17 @@ function NamedExpert() {
           <Card className="bg-cream-100 border-border overflow-hidden">
             <div
               className="bg-navy-900 flex aspect-[4/5] items-center justify-center"
-              aria-label="Portrait photo of [PROFESSOR NAME] — placeholder"
+              aria-label="Portrait photo of Dr. Morris — placeholder"
             >
               <p className="text-cream-50 px-6 text-center text-sm font-medium">
-                Portrait of [PROFESSOR NAME]
+                Portrait of Dr. Morris
                 <br />
                 <span className="text-cream-200 text-xs">photo coming</span>
               </p>
             </div>
             <CardContent className="p-6">
               <p className="font-display text-navy-900 text-xl font-bold">
-                [PROFESSOR NAME]
+                Dr. Morris
               </p>
               <p className="text-ink-secondary mt-1 text-sm">
                 [PhD title], Mendoza College of Business
@@ -289,7 +289,7 @@ function HowItWorks() {
       icon: TrendingUp,
       title: 'Ask the Financial Guide anything.',
       body:
-        "When you're stuck, the Guide answers grounded in [PROFESSOR NAME]'s lectures — with a citation back to the step it came from.",
+        "When you're stuck, the Guide answers grounded in Dr. Morris's lectures — with a citation back to the step it came from.",
     },
   ]
   return (

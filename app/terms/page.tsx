@@ -95,7 +95,7 @@ export default function TermsPage() {
               <p>
                 The 80 Steps curriculum, the professor&apos;s lectures, and
                 the worksheets distributed through Ignite remain the property
-                of [PROFESSOR NAME] and the University of Notre Dame. They are
+                of Dr. Morris and the University of Notre Dame. They are
                 licensed to you for personal use during the program. You may
                 not redistribute them.
               </p>

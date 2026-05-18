@@ -43,7 +43,7 @@ export function ContentEditor() {
 
   function submitForReview() {
     toast.success(
-      `Step ${selected} draft sent to [PROFESSOR NAME] for review.`,
+      `Step ${selected} draft sent to Dr. Morris for review.`,
     )
   }
 
@@ -182,7 +182,7 @@ export function ContentEditor() {
             <div className="border-border flex flex-wrap items-center justify-between gap-3 border-t pt-5">
               <p className="text-ink-muted text-xs">
                 Changes are versioned. Nothing ships to entrepreneurs until
-                [PROFESSOR NAME] approves the draft.
+                Dr. Morris approves the draft.
               </p>
               <div className="flex gap-3">
                 <Button

@@ -267,7 +267,7 @@ function FinancialGuideCard() {
               Stuck on the current step?
             </h2>
             <p className="text-cream-200 mt-3 text-sm leading-relaxed">
-              The Guide knows [PROFESSOR NAME]&apos;s lectures and your
+              The Guide knows Dr. Morris&apos;s lectures and your
               progress. Ask it anything about your business — it will cite the
               step it learned from.
             </p>

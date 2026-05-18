@@ -92,7 +92,7 @@ function buildResponse(message: string, stepNum?: number): GuideResponse {
   }
 
   const content = step
-    ? `Step ${step.number} — "${step.title}" — sits in the ${step.stage} stage for a reason. Most entrepreneurs who skip it end up redoing it later under pressure, so working through it now is worth the time.\n\nHere's how I'd think about it: start with the specific outcome the step is asking for, not the activity. Once that outcome is clear, the work becomes mechanical.\n\n(This is a placeholder response. The real Guide is grounded in [PROFESSOR NAME]'s lectures and arrives in Phase 5.)`
+    ? `Step ${step.number} — "${step.title}" — sits in the ${step.stage} stage for a reason. Most entrepreneurs who skip it end up redoing it later under pressure, so working through it now is worth the time.\n\nHere's how I'd think about it: start with the specific outcome the step is asking for, not the activity. Once that outcome is clear, the work becomes mechanical.\n\n(This is a placeholder response. The real Guide is grounded in Dr. Morris's lectures and arrives in Phase 5.)`
     : `That's a good question to surface. Most of the time, the answer comes back to where you currently are in the 80 steps — different stages call for different moves.\n\nIf you can tell me what stage your business is in and what your monthly revenue looks like, I can be a lot more specific.\n\n(This is a placeholder response. The real Guide arrives in Phase 5.)`
 
   return { content, citations, extracted }

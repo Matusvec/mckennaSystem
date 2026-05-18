@@ -789,3 +789,133 @@ export function stepCountByStage(): Record<Stage, number> {
 export function isMilestone(n: number): boolean {
   return MILESTONE_NUMBERS.has(n)
 }
+
+// ---------------------------------------------------------------------------
+// Topic — the 9 categories from igniteupbi.org navigation
+// ---------------------------------------------------------------------------
+
+/**
+ * The 9 topic categories mirror the navigation on igniteupbi.org. They are
+ * a secondary axis to the 3-stage Stage taxonomy: a step has exactly one
+ * stage AND exactly one topic. Browsing by topic is how a returning user
+ * who already knows what they need ("I need to read about pricing") finds
+ * the right step quickly.
+ */
+export type Topic =
+  | 'entrepreneurship'
+  | 'planning_strategy'
+  | 'operations'
+  | 'marketing'
+  | 'financials'
+  | 'people'
+  | 'legal'
+  | 'technology'
+  | 'leadership'
+
+export const TOPICS: Record<Topic, { label: string; description: string }> = {
+  entrepreneurship: {
+    label: 'Entrepreneurship',
+    description: 'Mindset, identity, and the fundamentals of why this works.',
+  },
+  planning_strategy: {
+    label: 'Planning & Strategy',
+    description: 'Vision, business model, opportunity, plan.',
+  },
+  operations: {
+    label: 'Operations',
+    description: 'Producing, supplying, and delivering reliably.',
+  },
+  marketing: {
+    label: 'Marketing & Sales',
+    description: 'Customers, channels, pricing, promotion.',
+  },
+  financials: {
+    label: 'Financials',
+    description: 'Bookkeeping, cash flow, capital, profit model.',
+  },
+  people: {
+    label: 'People & HR',
+    description: 'Hiring, managing, paying, leading employees.',
+  },
+  legal: {
+    label: 'Legal & Compliance',
+    description: 'Registration, contracts, IP, insurance, licenses.',
+  },
+  technology: {
+    label: 'Technology',
+    description: 'AI tools, payment platforms, software, cybersecurity.',
+  },
+  leadership: {
+    label: 'Leadership',
+    description: 'Growing yourself as your business grows.',
+  },
+}
+
+/**
+ * Manual overrides where the activity-type code doesn't carry the right
+ * topic on its own. Keep this small and intentional — when in doubt, let
+ * the default derivation handle it.
+ */
+const TOPIC_OVERRIDES: Record<number, Topic> = {
+  3: 'entrepreneurship', // get a mentor
+  4: 'marketing', // interview customers
+  6: 'legal', // register business
+  19: 'technology', // AI in your business (typical placement)
+  56: 'people', // hire first employee (milestone-adjacent)
+  57: 'people',
+  58: 'people',
+  60: 'people',
+  69: 'people', // M & O step that's really about team
+  77: 'leadership',
+  78: 'leadership', // milestone — mature leadership
+  79: 'leadership',
+  80: 'leadership',
+}
+
+const CATEGORY_TO_TOPIC: Record<string, Topic> = {
+  S: 'entrepreneurship',
+  P: 'planning_strategy',
+  F: 'financials',
+  O: 'operations',
+  M: 'marketing',
+  A: 'legal',
+  'M & O': 'marketing',
+}
+
+/**
+ * Derive the topic for a step. Uses explicit overrides first, then maps
+ * from the activity-type category code. Returns 'entrepreneurship' as a
+ * default for any step whose category is missing or unrecognised.
+ */
+export function getTopic(n: number): Topic {
+  if (TOPIC_OVERRIDES[n]) return TOPIC_OVERRIDES[n]
+  const step = STEPS[n - 1]
+  if (!step?.category) return 'entrepreneurship'
+  return CATEGORY_TO_TOPIC[step.category] ?? 'entrepreneurship'
+}
+
+/**
+ * Return all steps belonging to a given topic, in ascending step order.
+ */
+export function stepsByTopic(topic: Topic): Step[] {
+  return STEPS.filter((s) => getTopic(s.number) === topic)
+}
+
+/**
+ * Return a count of steps per topic. The nine counts sum to 80.
+ */
+export function stepCountByTopic(): Record<Topic, number> {
+  const counts: Record<Topic, number> = {
+    entrepreneurship: 0,
+    planning_strategy: 0,
+    operations: 0,
+    marketing: 0,
+    financials: 0,
+    people: 0,
+    legal: 0,
+    technology: 0,
+    leadership: 0,
+  }
+  for (const s of STEPS) counts[getTopic(s.number)] += 1
+  return counts
+}

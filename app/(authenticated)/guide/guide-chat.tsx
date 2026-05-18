@@ -157,7 +157,7 @@ export function GuideChat({ initialStep, seedPrompt }: GuideChatProps) {
         </div>
         <p className="text-ink-muted mt-2 text-xs leading-relaxed">
           Not tax, legal, or investment advice. The Guide answers from{' '}
-          [PROFESSOR NAME]&apos;s lectures and your progress.
+          Dr. Morris&apos;s lectures and your progress.
         </p>
       </header>
 

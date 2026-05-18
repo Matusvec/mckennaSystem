@@ -104,7 +104,7 @@ export default async function StepDetailPage({ params }: Params) {
           <div className="flex items-center gap-2">
             <BookOpen className="text-navy-900 size-4" aria-hidden="true" />
             <p className="text-navy-900 text-sm font-semibold uppercase tracking-wide">
-              From [PROFESSOR NAME]&apos;s lecture
+              From Dr. Morris&apos;s lecture
             </p>
           </div>
           <div className="text-ink-secondary mt-4 space-y-3 text-base leading-relaxed">
