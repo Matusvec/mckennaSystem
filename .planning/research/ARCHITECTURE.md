@@ -313,7 +313,7 @@ Route Handler  app/api/chat/route.ts
   └─ 5. On stream end: fire-and-forget background tasks
          a. PARALLEL Haiku extraction pass:
             AnthropicClient.messages.create({
-              model: 'claude-haiku-3-5',
+              model: 'claude-haiku-4-5',
               system: EXTRACTION_SYSTEM_PROMPT,
               messages: [{ role: 'user', content: fullConversationText }],
               tools: [extract_metrics]  // structured JSON output

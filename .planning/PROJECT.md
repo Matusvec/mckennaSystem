@@ -69,7 +69,7 @@ Three audiences, one system: **entrepreneurs** get a personalized operating syst
 - [ ] System prompt: persona + hard guardrails (no tax/legal/investment advice, no impersonation, welfare escalation) + participant context injection
 - [ ] Tools: `get_participant_context`, `update_participant_data`, `search_curriculum`, `escalate_to_human`
 - [ ] RAG retrieval: pgvector hybrid search (semantic + step category filter)
-- [ ] Dual-pass extraction: Sonnet 4.6 for chat, Haiku 3.5 + tool use for structured data
+- [ ] Dual-pass extraction: Sonnet 4.6 for chat, Haiku 4.5 + tool use for structured data
 - [ ] Confirmation flow: AI confirms extracted data before writing
 - [ ] Conversation summary on session end → `conversation_summaries`
 - [ ] Eval suite: extraction accuracy (>90%), guardrail compliance (100%), grounding tests (>80%)
@@ -156,7 +156,7 @@ Three audiences, one system: **entrepreneurs** get a personalized operating syst
 
 - **Tech stack**: Next.js 16 (App Router) + TypeScript + Tailwind v4 + shadcn/ui — Mason's default and aligns with the design-system spec. (Research correction: was "Next.js 15" in `PROJECT_PLAN.md`; v16 is stable as of 2026-05-17. Middleware file is `proxy.ts` in v16.)
 - **Tech stack**: Supabase (Postgres + Auth + RLS + pgvector) — already chosen; migrations exist as code; aligns with `migration_plan.md`. **Two pre-Track-A migration fixes required:** (a) replace IVFFlat index in migration 7 with HNSW, (b) rewrite child-table RLS policies in migration 10 from `IN (SELECT ...)` to `= ANY(ARRAY(...))`. See `.planning/research/SUMMARY.md` findings 2 and 3.
-- **Tech stack**: Anthropic Claude — `claude-sonnet-4-6` for chat, `claude-haiku-4-5` for extraction + summarization. (Research correction: `PROJECT_PLAN.md` says "Haiku 3.5" — that model was retired 2026-02-19. Use Haiku 4.5.)
+- **Tech stack**: Anthropic Claude — `claude-sonnet-4-6` for chat, `claude-haiku-4-5` for extraction + summarization. (Research correction: `PROJECT_PLAN.md` said "Haiku 4.5" — that model was retired 2026-02-19. Use Haiku 4.5.)
 - **Tech stack**: `motion` package (NOT `framer-motion` — library was rebranded). Current version 12.38.0.
 - **Tech stack**: Vercel for hosting, Resend for email, Twilio for SMS, PostHog for analytics — all aligned with Mason's defaults
 - **Timeline**: ~15 weeks (May–August 2026) — full Tracks A–J in one summer; "push the pace"
@@ -172,7 +172,7 @@ Three audiences, one system: **entrepreneurs** get a personalized operating syst
 |----------|-----------|---------|
 | Execute `migration_plan.md` as-is, not redesign | The plan is sound; redesigning loses 2 weeks for no quality gain | — Pending (Track A) |
 | Supabase + pgvector for everything including RAG | One database for participant data + embeddings simplifies infra and queries | — Pending (Tracks A, C) |
-| Sonnet 4.6 (chat) + Haiku 3.5 (extraction) | Best tool-use compliance + cost discipline | — Pending (Track E) |
+| Sonnet 4.6 (chat) + Haiku 4.5 (extraction) | Best tool-use compliance + cost discipline | — Pending (Track E) |
 | "Narrow, named, grounded" AI — Financial Guide, not generic assistant | The SMB AI products that survived (Ramp Copilot, Mercury IQ, Shopify Sidekick) all narrowed; the open-ended ones died | — Pending (Track E) |
 | Build coordinator tools (B) before entrepreneur experience (D) | Coordinators are the trust anchor; if they reject the system it dies | — Pending |
 | Earned Authority design language (Fraunces + Plus Jakarta Sans, warm cream + ND navy + ND gold + amber) | Threads YC energy + ND credibility + first-gen dignity without picking one at the others' expense | — Pending (Track H) |

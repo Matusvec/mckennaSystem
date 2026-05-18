@@ -151,7 +151,7 @@ Source of truth: `PROJECT_PLAN.md`. The 18–20 week implementation plan is divi
 | Auth | Supabase Auth (magic link + email/password) |
 | Database | Supabase Postgres + pgvector |
 | AI Chat | Anthropic Claude Sonnet 4.6 |
-| AI Extraction | Anthropic Claude Haiku 3.5 + tool use |
+| AI Extraction | Anthropic Claude Haiku 4.5 + tool use |
 | Embeddings | OpenAI text-embedding-3-small (vector(1536)) |
 | Hosting | Vercel |
 | Email | Resend |
@@ -204,7 +204,7 @@ Entrepreneur opens chat
   │       System prompt: persona + guardrails + participant context
   │       Tools: update_participant_data, search_curriculum, escalate_to_human
   │
-  ├─ 4. Parallel pass: Haiku 3.5 extraction (same user message → structured JSON)
+  ├─ 4. Parallel pass: Haiku 4.5 extraction (same user message → structured JSON)
   │       Confirmation flow before writing to Supabase
   │
   └─ 5. End of session: summarize to 200 words
@@ -213,7 +213,7 @@ Entrepreneur opens chat
 
 **Model assignment:**
 - Sonnet 4.6 — chat interface, step recommendations, weekly digests (Batch API), auto-tagging content
-- Haiku 3.5 — extraction, summarization, milestone celebration messages, mentor request triage, coordinator session note extraction
+- Haiku 4.5 — extraction, summarization, milestone celebration messages, mentor request triage, coordinator session note extraction
 
 ---
 
