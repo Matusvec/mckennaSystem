@@ -12,7 +12,7 @@ These are not requirements in the user-facing sense — they are gating actions 
 - [ ] **GATE-01**: Anthropic DPA + Zero Data Retention agreement initiated with enterprise sales (Week 1)
 - [x] **GATE-02**: White-label / multi-tenancy decision resolved with stakeholders (`tenant_id` column added now if "possibly")
 - [x] **GATE-03**: Migration 7 (`20260415120007_ai_layer.sql`) edited — IVFFlat index replaced with HNSW or deferred to post-population script
-- [ ] **GATE-04**: Migration 10 (`20260415120010_rls_policies.sql`) child-table RLS rewritten from `IN (SELECT ...)` to `= ANY(ARRAY(...))`
+- [x] **GATE-04**: Migration 10 (`20260415120010_rls_policies.sql`) child-table RLS rewritten from `IN (SELECT ...)` to `= ANY(ARRAY(...))`
 - [x] **GATE-05**: All "Haiku 3.5" references updated to `claude-haiku-4-5` in `PROJECT_PLAN.md` and code comments
 - [ ] **GATE-06**: Professor's 4-hour content review slot booked on calendar for weeks 5–6
 - [ ] **GATE-07**: DPA inventory documented for OpenAI, Twilio, Resend, PostHog (in addition to Anthropic)
@@ -298,7 +298,7 @@ Each requirement maps to exactly one phase. Populated by the roadmapper 2026-05-
 | GATE-01 | Phase 0 | Pending |
 | GATE-02 | Phase 0 | Complete |
 | GATE-03 | Phase 0 | Complete |
-| GATE-04 | Phase 0 | Pending |
+| GATE-04 | Phase 0 | Complete |
 | GATE-05 | Phase 0 | Complete |
 | GATE-06 | Phase 0 | Pending |
 | GATE-07 | Phase 0 | Pending |

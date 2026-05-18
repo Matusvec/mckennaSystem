@@ -3,9 +3,9 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-stopped_at: Plan 00-04 complete — GATE-05 closed
-last_updated: "2026-05-17T21:49:04Z"
-last_activity: 2026-05-17 -- Plan 00-04 GATE-05 complete (Haiku 3.5 → 4.5 rename)
+stopped_at: Plan 00-03 complete — GATE-04 closed (14 RLS policy rewrites)
+last_updated: "2026-05-17T00:00:00Z"
+last_activity: 2026-05-17 -- Plan 00-03 GATE-04 complete (RLS ARRAY rewrite)
 progress:
   total_phases: 11
   completed_phases: 0
@@ -30,7 +30,7 @@ Plan: 0 of TBD in current phase
 Status: Ready to execute
 Last activity: 2026-05-17 -- Phase 0 planning complete
 
-Progress: [████░░░░░░] 57%
+Progress: [██████░░░░] 57%
 
 ## Performance Metrics
 
@@ -66,6 +66,7 @@ Recent decisions affecting current work:
 - Init: Consultant outreach begins in Phase 2 (not Phase 7) — non-engineering data collection must run concurrently
 - Init: Phase 5 (Financial Guide) flagged for pre-implementation research (tool-use loop design); Phase 4 flagged for PDF certificate research
 - Plan 00-04: GATE-05 closed — Haiku 3.5 → Haiku 4.5 and claude-haiku-3-5 → claude-haiku-4-5 across 5 docs (PROJECT_PLAN.md, .planning/PROJECT.md, .planning/codebase/ARCHITECTURE.md, .planning/research/ARCHITECTURE.md, CLAUDE.md). Atomic commit f668969. Retirement-context files preserved. Resolved 2026-05-17.
+- Plan 00-03: GATE-04 closed — 14 child-table RLS policies in migration 10 rewritten from correlated subqueries to = ANY (ARRAY(SELECT ...)) + (select public.fn()) InitPlan wrapping on all helper calls. 17 subquery occurrences rewritten, 0 remaining. ADR-0003 written. Atomic commit f3d8860. EXPLAIN ANALYZE deferred to Phase 1 per D-06. Resolved 2026-05-17.
 
 ### Open Questions (block specific phases — track resolution)
 
@@ -89,7 +90,8 @@ None yet.
 
 - Phase 0 GATE-01: Anthropic DPA must be initiated Week 1 — takes weeks to process; cannot wait
 - Phase 0 GATE-02: White-label decision is schema-gating — must resolve before Phase 1 applies migrations
-- Phase 0 GATE-03/04: Migration files 7 and 10 must be edited before Phase 1 runs `supabase db push`
+- Phase 0 GATE-03: Migration file 7 must be applied before Phase 1 runs `supabase db push` (GATE-03 closed — HNSW index in place)
+- Phase 0 GATE-04: Migration file 10 rewritten — GATE-04 closed. Ready for Phase 1 apply.
 - Phase 5 Research: Tool-use loop design (iteration ceiling, error propagation, streaming + tool use in one route handler invocation) needs a pre-implementation research pass before Phase 5 planning
 
 ## Deferred Items
@@ -102,8 +104,8 @@ Items acknowledged and carried forward from previous milestone close:
 
 ## Session Continuity
 
-Last session: 2026-05-17T21:49:04Z
-Stopped at: Plan 00-04 complete — GATE-05 closed (Haiku rename)
+Last session: 2026-05-17T00:00:00Z
+Stopped at: Plan 00-03 complete — GATE-04 closed (14 RLS policy rewrites)
 Resume file: None
 
 ---

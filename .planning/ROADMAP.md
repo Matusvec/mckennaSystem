@@ -37,7 +37,7 @@ Eleven phases transform a scattered WordPress + Airtable + Google Sheets + Googl
 **Plans**: 7 plans
   - [x] 00-01-PLAN.md — GATE-02: tenant_id reservation (migrations 3+4) + ADR-0001
   - [x] 00-02-PLAN.md — GATE-03: HNSW vector index (migration 7) + ADR-0002
-  - [ ] 00-03-PLAN.md — GATE-04: RLS ARRAY rewrite of 14 policies (migration 10) + ADR-0003
+  - [x] 00-03-PLAN.md — GATE-04: RLS ARRAY rewrite of 14 policies (migration 10) + ADR-0003
   - [x] 00-04-PLAN.md — GATE-05: Haiku 3.5 → 4.5 rename across 5 docs
   - [ ] 00-05-PLAN.md — GATE-01 (Anthropic ZDR outreach) + GATE-07 (DPA inventory)
   - [ ] 00-06-PLAN.md — GATE-06 (professor calendar) + GATE-08 (video hosting ADR-0004)
