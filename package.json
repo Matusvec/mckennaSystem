@@ -13,7 +13,8 @@
     "lint": "eslint . --ext .ts,.tsx,.js,.jsx --max-warnings 0",
     "typecheck": "tsc --noEmit",
     "format": "prettier --write .",
-    "db:types": "supabase gen types typescript --linked > lib/supabase/types.generated.ts || echo \"Run 'supabase login && supabase link' first\""
+    "db:types": "supabase gen types typescript --linked > lib/supabase/types.generated.ts || echo \"Run 'supabase login && supabase link' first\"",
+    "validate:steps": "tsx scripts/validate-steps.ts"
   },
   "dependencies": {
     "@supabase/ssr": "^0.10.3",
@@ -38,6 +39,7 @@
     "prettier": "^3.5.3",
     "prettier-plugin-tailwindcss": "^0.6.12",
     "tailwindcss": "^4.3.0",
+    "tsx": "^4.22.1",
     "typescript": "^5.8.3"
   }
 }
