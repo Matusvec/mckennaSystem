@@ -24,6 +24,7 @@ export {
   LogOut,
   ChevronRight,
   ChevronDown,
+  ArrowRight,
   Sparkles,
   Award,
   BookOpen,
