@@ -34,6 +34,17 @@ import { createClient } from './server'
  * ```
  */
 export async function getUser(): Promise<User | null> {
+  // If Supabase isn't configured yet (no env vars), treat as unauthenticated
+  // rather than crashing. Authenticated routes will bounce to /login, where
+  // the user will see the login page (the action just won't work until env
+  // is set — a clear "configure Supabase to continue" UX).
+  if (
+    !process.env.NEXT_PUBLIC_SUPABASE_URL ||
+    !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+  ) {
+    return null
+  }
+
   const supabase = await createClient()
   const {
     data: { user },

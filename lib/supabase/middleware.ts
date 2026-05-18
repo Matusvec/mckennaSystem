@@ -44,9 +44,18 @@ export async function updateSession(request: NextRequest) {
   // Start with a passthrough response; we may attach Set-Cookie headers.
   let response = NextResponse.next({ request })
 
+  // Until Supabase is provisioned, the env vars are absent. Don't crash the
+  // proxy on every request — just pass through. Auth-gated routes will still
+  // bounce to /login via requireUser() on the page.
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL
+  const anon = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+  if (!url || !anon) {
+    return { response, supabase: null, user: null }
+  }
+
   const supabase = createServerClient<Database>(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+    url,
+    anon,
     {
       cookies: {
         getAll() {
