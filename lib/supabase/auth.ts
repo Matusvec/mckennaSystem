@@ -11,12 +11,6 @@
 import { redirect } from 'next/navigation'
 import type { User } from '@supabase/supabase-js'
 
-// The /login route doesn't exist yet (Track D). The cast below avoids the
-// typedRoutes error from next.config.ts until the page is created.
-// Remove the cast once app/login/page.tsx exists.
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-const LOGIN_ROUTE = '/login' as any
-
 import { createClient } from './server'
 
 /**
@@ -77,7 +71,7 @@ export async function requireUser(): Promise<User> {
   const user = await getUser()
 
   if (!user) {
-    redirect(LOGIN_ROUTE)
+    redirect('/login')
   }
 
   return user
