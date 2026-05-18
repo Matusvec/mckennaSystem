@@ -36,7 +36,7 @@ Eleven phases transform a scattered WordPress + Airtable + Google Sheets + Googl
   5. All `claude-haiku-3-5` references replaced with `claude-haiku-4-5` across PROJECT_PLAN.md and code comments
 **Plans**: 7 plans
   - [x] 00-01-PLAN.md — GATE-02: tenant_id reservation (migrations 3+4) + ADR-0001
-  - [ ] 00-02-PLAN.md — GATE-03: HNSW vector index (migration 7) + ADR-0002
+  - [x] 00-02-PLAN.md — GATE-03: HNSW vector index (migration 7) + ADR-0002
   - [ ] 00-03-PLAN.md — GATE-04: RLS ARRAY rewrite of 14 policies (migration 10) + ADR-0003
   - [ ] 00-04-PLAN.md — GATE-05: Haiku 3.5 → 4.5 rename across 5 docs
   - [ ] 00-05-PLAN.md — GATE-01 (Anthropic ZDR outreach) + GATE-07 (DPA inventory)
@@ -174,7 +174,7 @@ Phases execute in sequence (0 → 1 → 2 → ... → 10). Parallel tracks noted
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 0. Pre-Track-A Gates | 1/7 | In Progress|  |
+| 0. Pre-Track-A Gates | 2/7 | In Progress|  |
 | 1. Data Foundation | 0/TBD | Not started | - |
 | 2. Coordinator Tools | 0/TBD | Not started | - |
 | 3. Content Digitization | 0/TBD | Not started | - |
