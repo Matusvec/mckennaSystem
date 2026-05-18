@@ -1,36 +1,135 @@
 /**
- * Landing placeholder for the UPBI Ignite app.
+ * UPBI Ignite — "Coming Soon" landing page.
  *
- * This page is intentionally minimal — it is replaced in full by the
- * Track H "New Public Site" work. Real hero content, navigation, and
- * marketing copy land there, not here.
+ * Demonstrates the "Earned Authority" design language:
+ *   - Warm cream backdrop (--color-background)
+ *   - ND navy Fraunces display headline (authority)
+ *   - Amber accent rule under the headline (energy / action)
+ *   - ND gold eyebrow — institutional, ceremonial, restrained
+ *   - Plus Jakarta Sans body copy (clarity)
+ *   - Amber primary CTA
+ *
+ * This page is intentionally pre-marketing. It is replaced by the
+ * Track H "New Public Site" phase. Do not add routing or content here.
+ *
+ * Hero structure: Named Expert + Outcome pattern from the design system.
  */
 export default function HomePage() {
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center px-6 py-24 text-center">
-      {/* Program badge */}
-      <p className="mb-4 text-sm font-semibold uppercase tracking-widest text-stone-500">
-        McKenna Center · Notre Dame
-      </p>
+    <main className="flex min-h-screen flex-col items-center justify-center px-6 py-24">
+      <div className="mx-auto w-full max-w-2xl">
+        {/* ND Gold eyebrow — institutional, CEREMONIAL use only */}
+        <p
+          className="mb-5 text-sm font-semibold uppercase"
+          style={{
+            color: 'var(--color-gold-700)',
+            letterSpacing: 'var(--tracking-eyebrow)',
+            fontFamily: 'var(--font-sans)',
+          }}
+        >
+          Notre Dame · McKenna Center
+        </p>
 
-      {/* Headline — Fraunces via --font-display */}
-      <h1
-        className="mb-6 text-5xl font-bold leading-tight tracking-tight text-stone-900"
-        style={{ fontFamily: 'var(--font-display)' }}
-      >
-        UPBI Ignite
-      </h1>
+        {/* Fraunces display headline — authority + outcome */}
+        <h1
+          style={{
+            fontFamily: 'var(--font-display)',
+            color: 'var(--color-navy-900)',
+            fontSize: 'clamp(2.25rem, 5vw, 3.75rem)',
+            fontWeight: 700,
+            lineHeight: 'var(--leading-display)',
+            letterSpacing: 'var(--tracking-display)',
+          }}
+        >
+          80 Steps to a Sustainable Business
+        </h1>
 
-      {/* Body — Plus Jakarta Sans via --font-sans (default body font) */}
-      <p className="max-w-lg text-lg leading-relaxed text-stone-600">
-        The entrepreneur operating system for UPBI Ignite is coming soon.
-        Built on the 80&nbsp;Steps to Sustainability curriculum.
-      </p>
+        {/* Amber accent rule — the signature Earned Authority decoration */}
+        <div
+          aria-hidden="true"
+          style={{
+            marginTop: '1.25rem',
+            height: '3px',
+            width: '3.5rem',
+            borderRadius: '9999px',
+            backgroundColor: 'var(--color-accent-rule)',
+          }}
+        />
 
-      {/* Subtle status indicator */}
-      <div className="mt-12 flex items-center gap-2 rounded-full border border-stone-200 bg-stone-50 px-4 py-2 text-sm text-stone-500">
-        <span className="inline-block h-2 w-2 rounded-full bg-amber-400" />
-        Building in progress
+        {/* Plus Jakarta Sans body — clarity and warmth */}
+        <p
+          className="mt-6 text-lg leading-relaxed"
+          style={{
+            color: 'var(--color-ink-secondary)',
+            fontFamily: 'var(--font-sans)',
+            maxWidth: '42ch',
+          }}
+        >
+          The entrepreneur operating system for UPBI Ignite is coming soon.
+          A personalized roadmap grounded in the professor&apos;s curriculum —
+          from your first idea to stable, sustaining revenue.
+        </p>
+
+        {/* Amber primary CTA + muted secondary status chip */}
+        <div className="mt-10 flex flex-wrap items-center gap-4">
+          {/* Primary CTA — amber, always */}
+          <button
+            type="button"
+            disabled
+            aria-label="Application opens soon"
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '0.5rem',
+              paddingInline: '1.5rem',
+              paddingBlock: '0.75rem',
+              borderRadius: 'var(--radius)',
+              backgroundColor: 'var(--color-accent)',
+              color: 'var(--color-accent-foreground)',
+              fontFamily: 'var(--font-sans)',
+              fontSize: '0.9375rem',
+              fontWeight: 600,
+              opacity: 0.6,
+              cursor: 'not-allowed',
+              border: 'none',
+            }}
+          >
+            Apply to the Program
+            <span aria-hidden="true" style={{ fontSize: '1.1em' }}>→</span>
+          </button>
+
+          {/* Status chip — muted, informational */}
+          <div
+            role="status"
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '0.5rem',
+              paddingInline: '1rem',
+              paddingBlock: '0.5rem',
+              borderRadius: 'var(--radius-full)',
+              border: '1px solid var(--color-border)',
+              backgroundColor: 'var(--color-surface)',
+              color: 'var(--color-muted)',
+              fontFamily: 'var(--font-sans)',
+              fontSize: '0.8125rem',
+              fontWeight: 500,
+            }}
+          >
+            {/* Amber pulsing dot — building in progress */}
+            <span
+              aria-hidden="true"
+              style={{
+                display: 'inline-block',
+                height: '0.5rem',
+                width: '0.5rem',
+                borderRadius: '9999px',
+                backgroundColor: 'var(--color-accent)',
+              }}
+            />
+            Building in progress
+          </div>
+        </div>
       </div>
     </main>
   )

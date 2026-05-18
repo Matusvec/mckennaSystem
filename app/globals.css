@@ -1,33 +1,316 @@
 @import "tailwindcss";
 
 /*
- * Design tokens live here as CSS custom properties via the @theme directive.
- * This is the Tailwind v4 CSS-first approach — no tailwind.config.ts needed
- * for tokens. The design-system task will expand this @theme block with the
- * full UPBI Ignite palette (ND navy, ND gold, amber, warm cream) and
- * typography scale.
+ * ============================================================
+ * UPBI Ignite — "Earned Authority" Design System
+ * Tailwind v4 CSS-first @theme block.
  *
- * Fonts are loaded via next/font in app/layout.tsx and wired in here.
+ * All tokens here automatically become utility classes:
+ *   --color-navy      → bg-navy, text-navy, border-navy …
+ *   --font-display    → font-display
+ *   --radius          → rounded
+ *   --shadow-warm-md  → shadow-warm-md
+ *   --ease-out-soft   → ease-out-soft
+ *
+ * Color naming convention:
+ *   cream-*       Warm backdrop surfaces
+ *   navy-*        ND Navy — primary brand, authority
+ *   gold-*        ND Gold — ceremonial / milestone only
+ *   amber-*       Amber — CTAs, highlights, progress
+ *   ink-*         Near-black body text (warm)
+ *   muted-*       Warm grey secondary text
+ *   border-*      Subtle warm border
+ *   success-*     Restrained green (does not clash with amber)
+ *   destructive-* Restrained red (warm-side)
+ *
+ * OKLCH is used throughout for perceptually uniform lightness
+ * steps. HEX equivalents are noted in comments.
+ * ============================================================
  */
 
 @theme {
-  /* Typography — wired to next/font CSS variables from layout.tsx */
-  --font-sans: var(--font-plus-jakarta-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
+  /* ----------------------------------------------------------
+   * Typography — wired to next/font CSS variables from layout.tsx
+   * Fraunces is a variable font; SOFT=0 gives crispest display forms.
+   * ---------------------------------------------------------- */
+  --font-sans: var(--font-plus-jakarta-sans), ui-sans-serif, system-ui,
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display: var(--font-fraunces), ui-serif, Georgia, "Times New Roman",
+    serif;
+  --font-mono: ui-monospace, "Cascadia Code", "Fira Code", "JetBrains Mono",
+    monospace;
 
-  /* Placeholder neutral palette — design-system task replaces these */
-  --color-background: #fafaf9;
-  --color-foreground: #1c1917;
+  /* ----------------------------------------------------------
+   * Type scale — supplements Tailwind's defaults with 2xs and
+   * larger display sizes. Tailwind 4 provides xs–9xl; we pin
+   * 2xs and remap the top end with display-optimised line heights.
+   * ---------------------------------------------------------- */
+  --text-2xs: 0.625rem; /* 10px */
+  --text-xs: 0.75rem; /* 12px — Tailwind default */
+  --text-sm: 0.875rem; /* 14px — Tailwind default */
+  --text-base: 1rem; /* 16px — Tailwind default */
+  --text-lg: 1.125rem; /* 18px — Tailwind default */
+  --text-xl: 1.25rem; /* 20px — Tailwind default */
+  --text-2xl: 1.5rem; /* 24px — Tailwind default */
+  --text-3xl: 1.875rem; /* 30px — Tailwind default */
+  --text-4xl: 2.25rem; /* 36px — Tailwind default */
+  --text-5xl: 3rem; /* 48px — Tailwind default */
+  --text-6xl: 3.75rem; /* 60px — Tailwind default */
+  --text-7xl: 4.5rem; /* 72px — Tailwind default */
+
+  /* Letter-spacing for display headings */
+  --tracking-display: -0.03em; /* tight — used on hero Fraunces */
+  --tracking-display-wide: -0.01em; /* slightly tighter than normal */
+  --tracking-eyebrow: 0.1em; /* wide — used on small uppercase labels */
+  --tracking-caps: 0.08em; /* badge / status chip caps */
+
+  /* Line heights for display contexts */
+  --leading-display: 1.05; /* very tight — large Fraunces headlines */
+  --leading-heading: 1.2; /* section headings */
+  --leading-body: 1.65; /* comfortable reading */
+  --leading-ui: 1.4; /* labels, UI copy */
+
+  /* ----------------------------------------------------------
+   * Color: Cream backdrop family
+   * Warm cream ground that feels like quality paper.
+   * oklch(L C H) — C low, H ~75–90 (yellow-orange warmth)
+   * ---------------------------------------------------------- */
+  --color-cream-50: oklch(98.5% 0.008 80); /* #FDFBF7 — lightest surface */
+  --color-cream-100: oklch(97.5% 0.012 80); /* #FAF7F2 — page background */
+  --color-cream-200: oklch(95% 0.016 78); /* #F3EDE2 — card surface */
+  --color-cream-300: oklch(91% 0.022 76); /* #E8DDCC — divider / inset */
+  --color-cream-400: oklch(86% 0.028 74); /* #D9C9B0 — stronger border */
+
+  /* Semantic aliases */
+  --color-background: var(--color-cream-100); /* page bg */
+  --color-surface: var(--color-cream-50); /* card / panel bg */
+  --color-surface-raised: #ffffff; /* elevated cards (modals, popovers) */
+  --color-inset: var(--color-cream-200); /* inset sections */
+
+  /* ----------------------------------------------------------
+   * Color: ND Navy family
+   * Notre Dame official navy: #0C2340
+   * Authority, trust, institutional weight.
+   * ---------------------------------------------------------- */
+  --color-navy-950: oklch(18% 0.058 250); /* #07152A — deepest */
+  --color-navy-900: oklch(22% 0.065 248); /* #0C2340 — ND official */
+  --color-navy-800: oklch(28% 0.072 246); /* #13325A — dark hover */
+  --color-navy-700: oklch(34% 0.075 244); /* #1A4070 — active accent */
+  --color-navy-600: oklch(41% 0.072 242); /* #235090 — lighter use */
+  --color-navy-100: oklch(92% 0.018 250); /* #DCE4F0 — tint bg */
+  --color-navy-50: oklch(96% 0.010 250); /* #EFF3FA — very light tint */
+
+  /* Semantic aliases */
+  --color-navy: var(--color-navy-900); /* primary brand */
+  --color-navy-hover: var(--color-navy-800);
+  --color-navy-active: var(--color-navy-700);
+  --color-navy-foreground: oklch(98% 0.004 80); /* cream-white text on navy */
+
+  /* ----------------------------------------------------------
+   * Color: ND Gold family
+   * Notre Dame official gold: #C99700
+   * CEREMONIAL use only: milestone badges, graduation moments,
+   * institutional emblems. NOT for primary CTAs or links.
+   * One shade lighter for use on light backgrounds.
+   * ---------------------------------------------------------- */
+  --color-gold-700: oklch(55% 0.14 82); /* #A07800 — dark, readable on cream */
+  --color-gold-600: oklch(62% 0.155 84); /* #C99700 — ND official */
+  --color-gold-500: oklch(70% 0.155 86); /* #E0AC00 — brighter / display */
+  --color-gold-100: oklch(94% 0.04 86); /* #F7F0D4 — gold tint bg */
+  --color-gold-50: oklch(97% 0.018 86); /* #FBF8EC — lightest gold tint */
+
+  /* Semantic alias — limit usage to milestone / ceremonial */
+  --color-gold: var(--color-gold-600);
+  --color-gold-foreground: var(--color-navy-900); /* navy on gold */
+
+  /* ----------------------------------------------------------
+   * Color: Amber accent family
+   * #E58E26 — warm, energetic, accessible on cream/white.
+   * Primary CTA color. Progress indicators, highlights.
+   * ---------------------------------------------------------- */
+  --color-amber-950: oklch(30% 0.1 55); /* #3D1E00 */
+  --color-amber-900: oklch(38% 0.12 52); /* #5C2D00 */
+  --color-amber-700: oklch(52% 0.155 54); /* #A05200 */
+  --color-amber-600: oklch(60% 0.17 57); /* #C97020 */
+  --color-amber-500: oklch(68% 0.185 60); /* #E58E26 — brand amber */
+  --color-amber-400: oklch(74% 0.175 63); /* #ECA84A */
+  --color-amber-300: oklch(81% 0.14 66); /* #F2C37A */
+  --color-amber-200: oklch(89% 0.08 72); /* #F7DEB0 */
+  --color-amber-100: oklch(94% 0.04 76); /* #FBF0D8 */
+  --color-amber-50: oklch(97.5% 0.018 78); /* #FDF8EE */
+
+  /* Semantic aliases */
+  --color-accent: var(--color-amber-500); /* primary CTA / accent */
+  --color-accent-hover: var(--color-amber-600);
+  --color-accent-active: var(--color-amber-700);
+  --color-accent-foreground: #ffffff; /* white text on amber-500 */
+  --color-accent-subtle: var(--color-amber-100); /* light amber bg */
+  --color-accent-subtle-foreground: var(--color-amber-700);
+
+  /* Accent rule / decorative stripe — the amber underline under headlines */
+  --color-accent-rule: var(--color-amber-500);
+
+  /* ----------------------------------------------------------
+   * Color: Ink — body text
+   * Slightly warm near-black. Feels editorial, not cold.
+   * ---------------------------------------------------------- */
+  --color-ink: oklch(15% 0.012 60); /* #1A1A17 — primary body text */
+  --color-ink-secondary: oklch(35% 0.014 58); /* #484440 — secondary copy */
+  --color-foreground: var(--color-ink);
+
+  /* ----------------------------------------------------------
+   * Color: Muted — warm grey secondary text
+   * ---------------------------------------------------------- */
+  --color-muted: oklch(55% 0.016 70); /* #7D7469 — placeholder / captions */
+  --color-muted-foreground: var(--color-muted);
+  --color-muted-bg: oklch(93% 0.014 74); /* #EDE7DE — muted background chip */
+
+  /* ----------------------------------------------------------
+   * Color: Border — warm subtle dividers
+   * ---------------------------------------------------------- */
+  --color-border: oklch(88% 0.018 74); /* #DDD3C4 — default border */
+  --color-border-subtle: oklch(93% 0.014 76); /* #EDEAE3 — very subtle */
+  --color-border-strong: oklch(80% 0.024 72); /* #C8BAA8 — emphasis */
+
+  /* ----------------------------------------------------------
+   * Color: Success — earthy green (doesn't clash with amber)
+   * Shifted toward blue-green to avoid amber overlap.
+   * ---------------------------------------------------------- */
+  --color-success: oklch(50% 0.13 162); /* #1A7A5A — forest green */
+  --color-success-foreground: #ffffff;
+  --color-success-bg: oklch(94% 0.04 162); /* #D6F0E6 — light tint */
+  --color-success-border: oklch(80% 0.08 162); /* #7ECFB3 */
+
+  /* ----------------------------------------------------------
+   * Color: Destructive — warm red, doesn't fight the palette
+   * Slightly desaturated / shifted to terra-cotta to stay warm.
+   * ---------------------------------------------------------- */
+  --color-destructive: oklch(46% 0.18 28); /* #B33620 — deep red-orange */
+  --color-destructive-foreground: #ffffff;
+  --color-destructive-bg: oklch(95% 0.04 28); /* #FAEAE6 — light tint */
+  --color-destructive-border: oklch(80% 0.1 28); /* #E09484 */
+
+  /* ----------------------------------------------------------
+   * Radius — warm, approachable. Not too sharp, not too bubbly.
+   * ---------------------------------------------------------- */
+  --radius-sm: 0.375rem; /* 6px  — chips, badges */
+  --radius: 0.625rem; /* 10px — default cards, inputs */
+  --radius-md: 0.75rem; /* 12px — modals, panels */
+  --radius-lg: 1rem; /* 16px — feature cards */
+  --radius-xl: 1.5rem; /* 24px — hero sections */
+  --radius-full: 9999px; /* pill */
+
+  /* ----------------------------------------------------------
+   * Shadow — warm-tinted (amber undertone), "earned" depth.
+   * Avoids cold blue box-shadows common in generic design systems.
+   * ---------------------------------------------------------- */
+  --shadow-warm-xs: 0 1px 2px 0 oklch(22% 0.06 60 / 0.06);
+  --shadow-warm-sm: 0 1px 4px 0 oklch(22% 0.06 60 / 0.08),
+    0 1px 2px -1px oklch(22% 0.06 60 / 0.06);
+  --shadow-warm-md: 0 4px 12px -2px oklch(22% 0.06 60 / 0.10),
+    0 2px 4px -1px oklch(22% 0.06 60 / 0.06);
+  --shadow-warm-lg: 0 10px 28px -4px oklch(22% 0.06 60 / 0.12),
+    0 4px 8px -2px oklch(22% 0.06 60 / 0.08);
+  --shadow-warm-xl: 0 20px 48px -8px oklch(22% 0.06 60 / 0.14),
+    0 8px 16px -4px oklch(22% 0.06 60 / 0.10);
+
+  /* Navy glow — used on focused navy buttons */
+  --shadow-navy-focus: 0 0 0 3px oklch(22% 0.065 248 / 0.25);
+  /* Amber glow — used on focused amber CTAs */
+  --shadow-amber-focus: 0 0 0 3px oklch(68% 0.185 60 / 0.30);
+
+  /* ----------------------------------------------------------
+   * Animation — intentional motion, not decorative noise.
+   * ---------------------------------------------------------- */
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1); /* smooth deceleration */
+  --ease-in-out-soft: cubic-bezier(0.45, 0, 0.55, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1); /* subtle spring */
+
+  --duration-instant: 80ms;
+  --duration-fast: 150ms;
+  --duration-base: 220ms;
+  --duration-slow: 350ms;
+  --duration-slower: 500ms;
+
+  /* ----------------------------------------------------------
+   * Spacing additions (supplements Tailwind's scale)
+   * Named for semantic clarity in layout contexts.
+   * ---------------------------------------------------------- */
+  --spacing-section: 5rem; /* 80px — vertical section padding */
+  --spacing-container: 1.5rem; /* 24px — horizontal page gutter */
 }
 
-/*
- * Base layer: set body defaults.
- * Real brand colors and typography scale land in the design-system task.
- */
+/* ============================================================
+ * :root — runtime CSS variables.
+ * Duplicates semantic aliases so non-Tailwind contexts (inline
+ * styles, JS, email) can consume them as CSS variables.
+ * ============================================================ */
+:root {
+  /* Surfaces */
+  --bg: var(--color-cream-100);
+  --bg-surface: var(--color-cream-50);
+  --bg-inset: var(--color-cream-200);
+  --bg-raised: #ffffff;
+
+  /* Text */
+  --fg: var(--color-ink);
+  --fg-secondary: var(--color-ink-secondary);
+  --fg-muted: var(--color-muted);
+
+  /* Brand */
+  --brand-navy: var(--color-navy-900);
+  --brand-gold: var(--color-gold-600);
+  --brand-amber: var(--color-amber-500);
+
+  /* Borders */
+  --bd: var(--color-border);
+  --bd-subtle: var(--color-border-subtle);
+
+  /* Radius */
+  --r: var(--radius);
+
+  /* Default shadow */
+  --sh: var(--shadow-warm-md);
+}
+
+/* ============================================================
+ * Base layer — body defaults and global resets.
+ * ============================================================ */
 body {
   background-color: var(--color-background);
   color: var(--color-foreground);
   font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: var(--leading-body);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+/* Focus rings — use warm amber for brand consistency */
+:focus-visible {
+  outline: 2px solid var(--color-amber-500);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+/* Selection — warm cream/amber */
+::selection {
+  background-color: var(--color-amber-200);
+  color: var(--color-ink);
+}
+
+/* ============================================================
+ * prefers-reduced-motion — disable non-essential motion.
+ * Motion library (motion/react) respects this at the library
+ * level, but belt-and-suspenders CSS reset here as well.
+ * ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
